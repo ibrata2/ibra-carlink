@@ -307,13 +307,40 @@ class ReceiverActivity : BaseActivity(), SurfaceHolder.Callback {
         val surf = waitSurface() ?: return
         // Give the SurfaceView a moment to take its new size
         Thread.sleep(120)
-        val fmt = MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC, w, h)
-        if (Build.VERSION.SDK_INT >= 30) fmt.setInteger(MediaFormat.KEY_LOW_LATENCY, 1)
-        val d = MediaCodec.createDecoderByType(MediaFormat.MIMETYPE_VIDEO_AVC)
-        d.configure(fmt, surf, null, 0)
-        d.start()
+        val d = openDecoder(w, h, surf)
         synchronized(decoderLock) { decoder = d }
         Thread({ drain(d) }, "carlink-render").start()
+    }
+
+    /** Try every H.264 decoder (hardware first), with and without low-latency mode. */
+    private fun openDecoder(w: Int, h: Int, surf: Surface): MediaCodec {
+        val mime = MediaFormat.MIMETYPE_VIDEO_AVC
+        val infos = android.media.MediaCodecList(android.media.MediaCodecList.REGULAR_CODECS).codecInfos
+            .filter { !it.isEncoder && it.supportedTypes.any { t -> t.equals(mime, true) } }
+            .sortedBy {
+                val sw = if (Build.VERSION.SDK_INT >= 29) it.isSoftwareOnly
+                         else it.name.startsWith("OMX.google.") || it.name.startsWith("c2.android.")
+                if (sw) 1 else 0
+            }
+        var last: Exception? = null
+        for (info in infos) for (lowLatency in listOf(true, false)) {
+            if (lowLatency && Build.VERSION.SDK_INT < 30) continue
+            var c: MediaCodec? = null
+            try {
+                val fmt = MediaFormat.createVideoFormat(mime, w, h)
+                if (lowLatency) fmt.setInteger(MediaFormat.KEY_LOW_LATENCY, 1)
+                c = MediaCodec.createByCodecName(info.name)
+                c.configure(fmt, surf, null, 0)
+                c.start()
+                android.util.Log.i("IBRA-CARLINK", "decoder ${info.name} ${w}x$h lowLatency=$lowLatency")
+                return c
+            } catch (e: Exception) {
+                android.util.Log.w("IBRA-CARLINK", "decoder ${info.name} lowLatency=$lowLatency failed: $e")
+                try { c?.release() } catch (_: Exception) {}
+                last = e
+            }
+        }
+        throw last ?: IllegalStateException("no H.264 decoder")
     }
 
     private fun feed(p: ByteArray) {

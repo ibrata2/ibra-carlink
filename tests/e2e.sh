@@ -35,11 +35,12 @@ $R install -r -g IBRA-CARLINK-TV.apk  >/dev/null && ok "تثبيت نسخة ال
 $T install -r -g IBRA-CARLINK-PHONE.apk >/dev/null && ok "تثبيت نسخة الموبايل" || bad "تثبيت نسخة الموبايل"
 $T shell appops set $PH PROJECT_MEDIA allow
 $R forward tcp:8787 tcp:8787
+$T shell am start -W -n $PH/$MAIN >/dev/null; sleep 3
 $T shell settings put secure enabled_accessibility_services $PH/com.ibraprogram.carlink.ControlService
 $T shell settings put secure accessibility_enabled 1
+sleep 3
 
 connect_phone() { # $1 = prefix for screenshots
-  $T shell am force-stop $PH
   $T shell am start -W -n $PH/$MAIN >/dev/null; sleep 5
   shot "$T" "$1-phone-app"
   if has "$T" "10.0.2.2"; then :; else tap "$T" "192.168.43.12"; sleep 1; $T shell input text 10.0.2.2; fi
