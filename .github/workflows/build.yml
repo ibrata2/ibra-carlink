@@ -3,7 +3,7 @@ name: Build IBRA CARLINK
 on:
   push:
     branches: [main]
-    paths-ignore: ['screenshots/**', 'README.md']
+    paths-ignore: ['screenshots/**', 'test-report/**', 'tests/**', '.github/workflows/e2e.yml', 'README.md']
   workflow_dispatch:
 
 permissions:
