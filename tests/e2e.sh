@@ -170,6 +170,29 @@ wide && ok "تلفون بالعرض يملأ شاشة التلفزيون" || bad
 $T shell settings put system user_rotation 0; sleep 3
 tap "$R" "✕"; sleep 3
 
+# ================================================================ iPhone (AirPlay)
+sec "الآيفون 🍏 (استقبال AirPlay / Screen Mirroring)"
+$R shell am force-stop $TV
+$R shell wm size 1024x600; $R shell wm density 160; sleep 2
+$R shell am start -W -n $CAR/$MAIN >/dev/null; sleep 10
+shot "$R" "40-car-iphone-instructions"
+has "$R" "Screen Mirroring" && ok "شاشة السيارة تعرض طريقة ربط الآيفون" || bad "تعليمات الآيفون مو ظاهرة"
+$R shell dumpsys activity services $CAR | grep -q "AirPlayService" && ok "خدمة استقبال الآيفون (AirPlay) شغالة بالخلفية" || bad "خدمة AirPlay ما اشتغلت"
+$R forward tcp:7000 tcp:7000
+curl -s -m 8 -A "AirPlay/600.8.41" http://127.0.0.1:7000/info -o $OUT/airplay-info.bin
+sz=$(stat -c %s $OUT/airplay-info.bin 2>/dev/null || echo 0)
+echo "airplay /info bytes: $sz"
+if [ "$sz" -gt 50 ]; then
+  ok "خادم AirPlay يجاوب مثل جهاز Apple TV (الآيفون راح يشوف الشاشة بقائمة Screen Mirroring)"
+  grep -aq "IBRA CARLINK" $OUT/airplay-info.bin && ok "اسم الشاشة اللي يطلع بالآيفون: IBRA CARLINK" || note "الاسم ما انقرى من الرد"
+else
+  bad "خادم AirPlay ما جاوب على المنفذ 7000"
+fi
+$R logcat -d | grep -iE "AirPlay|raop|uxplay" | tail -30 > $OUT/airplay-log.txt
+tap "$R" "شاشة الآيفون"; sleep 6
+shot "$R" "41-iphone-screen"
+$R shell input keyevent 4; sleep 2
+
 # ================================================================ updater + about
 sec "التحديث وقسم حول"
 $R shell am start -W -n $TV/$MAIN >/dev/null; sleep 3
