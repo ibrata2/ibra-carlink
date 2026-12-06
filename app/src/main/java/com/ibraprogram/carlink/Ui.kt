@@ -95,6 +95,7 @@ object Ui {
             setPadding(dp(a, 22), dp(a, 18), dp(a, 22), dp(a, 8))
             addView(badge(a, a.getString(R.string.edition_label)))
             addView(text(a, a.getString(R.string.about_body, ver), 15f, Color.WHITE), lp(a, 10))
+            if (Iphone.supported) addView(text(a, a.getString(R.string.iphone_credit), 12f, MUTED), lp(a, 8))
             addView(button(a, a.getString(R.string.open_site)) { open(a, "https://ibraprogram.netlify.app/") }, lp(a, 16))
             addView(button(a, a.getString(R.string.open_telegram), false) { open(a, "https://t.me/ibraprogram") }, lp(a, 8))
             addView(button(a, a.getString(R.string.open_tiktok), false) { open(a, "https://www.tiktok.com/@ibraprogram") }, lp(a, 8))

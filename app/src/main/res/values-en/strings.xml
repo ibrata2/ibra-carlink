@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="lang_switch">عربي 🌐</string>
-    <string name="rx_iphone_note">iPhone: Screen Mirroring support is coming in the next update.</string>
+    <string name="rx_iphone_note">iPhone: open Control Center, tap Screen Mirroring, then IBRA CARLINK.</string>
+    <string name="rx_iphone_title">iPhone </string>
+    <string name="rx_iphone_steps">Put the iPhone on the same network, open Control Center → Screen Mirroring → choose IBRA CARLINK.</string>
+    <string name="rx_iphone_screen">iPhone screen</string>
     <string name="tagline">Show your phone screen on your car screen</string>
     <string name="mode_car">This is the car screen</string>
     <string name="mode_car_desc">Choose this on the car head unit to receive the phone screen</string>
@@ -18,7 +21,6 @@
     <string name="open_tiktok">TikTok</string>
     <string name="close">Close</string>
     <string name="iphone_title">Connecting an iPhone</string>
-    <string name="iphone_body">iPhones connect using the built-in Screen Mirroring (AirPlay) feature.\n\nReceiving an iPhone on the car screen is coming in the next IBRA CARLINK update.\n\nRight now: Android phones are fully supported, with touch control from the car screen.</string>
     <string name="rx_waiting">Waiting for the phone…</string>
     <string name="rx_address">Car screen address</string>
     <string name="rx_no_network">The car screen is not connected to any Wi-Fi network</string>
@@ -55,4 +57,5 @@
     <string name="up_downloading">Downloading version %1$s…</string>
     <string name="up_failed">Could not reach the update, check your internet and try again</string>
     <string name="up_allow_install">To finish the update, allow IBRA CARLINK to install apps in settings, then come back to the app.</string>
+    <string name="iphone_credit">iPhone receiving is built on the open-source projects android-airplay-server and UxPlay (GPL-3.0 license).</string>
 </resources>

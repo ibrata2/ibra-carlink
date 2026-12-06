@@ -2,7 +2,10 @@
 <resources>
     <string name="brand" translatable="false">IBRA CARLINK</string>
     <string name="lang_switch">English 🌐</string>
-    <string name="rx_iphone_note">الآيفون: دعم الربط عن طريق Screen Mirroring يجي بالتحديث الجاي.</string>
+    <string name="rx_iphone_note">الآيفون: افتح مركز التحكم واختار Screen Mirroring ثم IBRA CARLINK.</string>
+    <string name="rx_iphone_title">الآيفون </string>
+    <string name="rx_iphone_steps">اربط الآيفون على نفس الشبكة، افتح مركز التحكم ← النسخ المطابق للشاشة (Screen Mirroring) ← اختار IBRA CARLINK.</string>
+    <string name="rx_iphone_screen">شاشة الآيفون</string>
     <string name="tagline">اعرض شاشة موبايلك على شاشة السيارة</string>
     <string name="mode_car">هذي شاشة السيارة</string>
     <string name="mode_car_desc">اختار هذا على شاشة السيارة حتى تستقبل شاشة الموبايل</string>
@@ -19,7 +22,6 @@
     <string name="open_tiktok">تيك توك</string>
     <string name="close">إغلاق</string>
     <string name="iphone_title">ربط الآيفون</string>
-    <string name="iphone_body">الآيفون يرتبط عن طريق ميزة \"النسخ المطابق للشاشة\" (Screen Mirroring / AirPlay) الموجودة بالآيفون.\n\nدعم استقبال الآيفون على شاشة السيارة راح ينزل بالتحديث الجاي من IBRA CARLINK.\n\nحالياً: ربط تلفونات الأندرويد شغال كامل وبيه تحكم باللمس من شاشة السيارة.</string>
 
     <string name="rx_waiting">بانتظار التلفون…</string>
     <string name="rx_address">عنوان شاشة السيارة</string>
@@ -58,4 +60,5 @@
     <string name="up_downloading">تنزيل النسخة %1$s…</string>
     <string name="up_failed">ما گدرت أوصل للتحديث، تأكد من الإنترنت وجرب مرة ثانية</string>
     <string name="up_allow_install">حتى يكمل التحديث، اسمح لـ IBRA CARLINK بتثبيت التطبيقات من الإعدادات، وبعدها ارجع للتطبيق.</string>
+    <string name="iphone_credit">استقبال الآيفون مبني على المشاريع المفتوحة المصدر android-airplay-server و UxPlay (رخصة GPL-3.0).</string>
 </resources>

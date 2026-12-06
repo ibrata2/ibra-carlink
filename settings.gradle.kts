@@ -7,3 +7,5 @@ dependencyResolutionManagement {
 }
 rootProject.name = "IBRA-CARLINK"
 include(":app")
+// iPhone receiver (AirPlay): based on jqssun/android-airplay-server + UxPlay (GPL-3.0)
+include(":airplay")

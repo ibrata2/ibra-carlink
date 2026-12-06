@@ -65,6 +65,7 @@ class ReceiverActivity : BaseActivity(), SurfaceHolder.Callback {
         registerNsd()
         refreshAddress()
         Updater.autoCheck(this)
+        Iphone.start(this)
     }
 
     override fun onResume() {
@@ -107,7 +108,10 @@ class ReceiverActivity : BaseActivity(), SurfaceHolder.Callback {
         top.addView(titles)
         colInfo.addView(top)
         colInfo.addView(Ui.text(this, getString(R.string.rx_steps), 15f, Color.WHITE), Ui.lp(this, 16))
-        colInfo.addView(Ui.text(this, getString(R.string.rx_iphone_note), 13f, Ui.MUTED), Ui.lp(this, 12))
+        if (Iphone.supported) {
+            colInfo.addView(Ui.text(this, getString(R.string.rx_iphone_title), 16f, Ui.RED, true), Ui.lp(this, 14))
+            colInfo.addView(Ui.text(this, getString(R.string.rx_iphone_steps), 15f, Color.WHITE), Ui.lp(this, 4))
+        }
 
         colAddr.addView(Ui.text(this, getString(R.string.rx_address), 14f, Ui.MUTED).also { Ui.centered(it) }, Ui.lp(this, 0))
         addressText = Ui.text(this, "", 32f, Color.WHITE, true).also { Ui.centered(it) }
@@ -116,6 +120,7 @@ class ReceiverActivity : BaseActivity(), SurfaceHolder.Callback {
         colAddr.addView(addressText, Ui.lp(this, 4))
         colAddr.addView(Ui.button(this, getString(R.string.up_check), false) { Updater.checkNow(this) }, Ui.lp(this, 14))
         colAddr.addView(Ui.button(this, getString(R.string.about), false) { Ui.showAbout(this) }, Ui.lp(this, 8))
+        if (Iphone.supported) colAddr.addView(Ui.button(this, getString(R.string.rx_iphone_screen), false) { Iphone.open(this) }, Ui.lp(this, 8))
 
         panel.addView(colInfo, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1.25f))
         panel.addView(colAddr, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply { marginStart = Ui.dp(this@ReceiverActivity, 22) })
