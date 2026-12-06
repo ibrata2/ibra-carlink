@@ -78,6 +78,8 @@ class ReceiverActivity : BaseActivity(), SurfaceHolder.Callback {
         root = FrameLayout(this).apply { setBackgroundColor(Color.BLACK) }
 
         surfaceView = SurfaceView(this)
+        surfaceView.contentDescription = "carlink-video"
+        surfaceView.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
         surfaceView.holder.addCallback(this)
         root.addView(surfaceView, FrameLayout.LayoutParams(1, 1, Gravity.CENTER))
         setupTouch()
@@ -193,8 +195,11 @@ class ReceiverActivity : BaseActivity(), SurfaceHolder.Callback {
         main.post {
             val pw = root.width.takeIf { it > 0 } ?: resources.displayMetrics.widthPixels
             val ph = root.height.takeIf { it > 0 } ?: resources.displayMetrics.heightPixels
-            val scale = minOf(pw.toFloat() / w, ph.toFloat() / h)
+            // keep a strip free for the side buttons so they never cover the phone screen
+            val side = Ui.dp(this, 66)
+            val scale = minOf((pw - side).toFloat() / w, ph.toFloat() / h)
             surfaceView.layoutParams = FrameLayout.LayoutParams((w * scale).toInt(), (h * scale).toInt(), Gravity.CENTER)
+                .apply { marginStart = side }
         }
     }
 

@@ -20,12 +20,12 @@ elif cmd == "has":
     sys.exit(0 if any(sys.argv[3] in a.get("text", "") + a.get("content-desc", "") for a in nodes(sys.argv[2])) else 1)
 elif cmd == "bounds":
     for a in nodes(sys.argv[2]):
-        if a.get("class", "").endswith(sys.argv[3]) and "_b" in a:
+        if (a.get("class", "").endswith(sys.argv[3]) or (sys.argv[3] == "SurfaceView" and a.get("content-desc") == "carlink-video")) and "_b" in a:
             print(*a["_b"]); break
 elif cmd == "map":
     s = None
     for a in nodes(sys.argv[2]):
-        if a.get("class", "").endswith("SurfaceView") and "_b" in a: s = a["_b"]; break
+        if (a.get("class", "").endswith("SurfaceView") or a.get("content-desc") == "carlink-video") and "_b" in a: s = a["_b"]; break
     if s:
         tw, th, x, y = map(float, sys.argv[3:7]); l, t, r, b = s
         print(int(l + (r - l) * x / tw), int(t + (b - t) * y / th))
