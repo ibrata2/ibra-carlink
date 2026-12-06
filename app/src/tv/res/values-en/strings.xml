@@ -2,4 +2,7 @@
 <resources>
     <string name="app_name">IBRA CARLINK TV</string>
     <string name="edition_label">Edition for Android TV &amp; TV Box 📺</string>
+    <string name="rx_address">TV screen address</string>
+    <string name="rx_no_network">The TV is not connected to any Wi-Fi network</string>
+    <string name="rx_steps">1. Put the TV and the phone on the same Wi-Fi (or connect the TV to the phone hotspot).\n2. Install the Phone edition of IBRA CARLINK on the phone and open it.\n3. Pick this TV from the list or type the address.</string>
 </resources>

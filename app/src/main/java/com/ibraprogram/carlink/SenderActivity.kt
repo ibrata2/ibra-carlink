@@ -57,14 +57,12 @@ class SenderActivity : BaseActivity() {
             orientation = LinearLayout.VERTICAL
             setPadding(Ui.dp(context, 20), Ui.dp(context, 20), Ui.dp(context, 20), Ui.dp(context, 24))
         }
-        val head = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
-        head.addView(ImageView(this).apply { setImageResource(R.drawable.logo) }, LinearLayout.LayoutParams(Ui.dp(this, 64), Ui.dp(this, 64)))
-        val ht = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(Ui.dp(context, 12), 0, Ui.dp(context, 12), 0) }
-        ht.addView(Ui.text(this, getString(R.string.brand), 22f, Ui.RED, true))
-        ht.addView(Ui.badge(this, getString(R.string.edition_label)))
-        ht.addView(Ui.text(this, getString(R.string.tx_title), 15f, Ui.MUTED))
-        head.addView(ht)
-        root.addView(head)
+        val head = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER_HORIZONTAL }
+        head.addView(ImageView(this).apply { setImageResource(R.drawable.logo) }, LinearLayout.LayoutParams(Ui.dp(this, 96), Ui.dp(this, 96)))
+        head.addView(Ui.text(this, getString(R.string.brand), 24f, Ui.RED, true).also { Ui.centered(it) }, LinearLayout.LayoutParams(-2, -2).apply { topMargin = Ui.dp(this@SenderActivity, 6) })
+        head.addView(Ui.badge(this, getString(R.string.edition_label)).apply { layoutParams = LinearLayout.LayoutParams(-2, -2).apply { topMargin = Ui.dp(this@SenderActivity, 4) } })
+        head.addView(Ui.text(this, getString(R.string.tx_title), 15f, Ui.MUTED).also { Ui.centered(it) })
+        root.addView(head, Ui.lp(this, 0))
 
         statusText = Ui.text(this, getString(R.string.tx_idle), 17f, android.graphics.Color.WHITE, true)
         statusText.background = Ui.bg(this, Ui.CARD, 14, 1, Ui.RED_DARK)

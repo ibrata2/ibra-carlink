@@ -31,8 +31,8 @@
 
     <string name="tx_title">بث شاشة التلفون</string>
     <string name="tx_found">الشاشات القريبة</string>
-    <string name="tx_searching">أدور على شاشات السيارة…</string>
-    <string name="tx_manual">أو اكتب عنوان شاشة السيارة</string>
+    <string name="tx_searching">أدور على شاشات السيارة والتلفزيون…</string>
+    <string name="tx_manual">أو اكتب عنوان الشاشة (سيارة أو تلفزيون)</string>
     <string name="tx_connect">اتصال</string>
     <string name="tx_stop">إيقاف البث</string>
     <string name="tx_casting">البث شغال على %1$s</string>

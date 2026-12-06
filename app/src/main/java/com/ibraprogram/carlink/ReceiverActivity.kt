@@ -82,12 +82,15 @@ class ReceiverActivity : BaseActivity(), SurfaceHolder.Callback {
         root.addView(surfaceView, FrameLayout.LayoutParams(1, 1, Gravity.CENTER))
         setupTouch()
 
-        // Waiting panel
+        // Waiting panel: two columns (info | address + buttons) so it fits car and TV screens
         val panel = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            gravity = Gravity.CENTER_HORIZONTAL
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
             setPadding(Ui.dp(context, 28), Ui.dp(context, 18), Ui.dp(context, 28), Ui.dp(context, 18))
         }
+        val colInfo = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        val colAddr = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER_HORIZONTAL }
+
         val top = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
@@ -100,21 +103,20 @@ class ReceiverActivity : BaseActivity(), SurfaceHolder.Callback {
         statusText = Ui.text(this, getString(R.string.rx_waiting), 17f, Color.WHITE)
         titles.addView(statusText)
         top.addView(titles)
-        panel.addView(top)
+        colInfo.addView(top)
+        colInfo.addView(Ui.text(this, getString(R.string.rx_steps), 15f, Color.WHITE), Ui.lp(this, 16))
+        colInfo.addView(Ui.text(this, getString(R.string.rx_iphone_note), 13f, Ui.MUTED), Ui.lp(this, 12))
 
-        panel.addView(Ui.text(this, getString(R.string.rx_address), 14f, Ui.MUTED).also { Ui.centered(it) }, Ui.lp(this, 14))
-        addressText = Ui.text(this, "", 34f, Color.WHITE, true).also { Ui.centered(it) }
+        colAddr.addView(Ui.text(this, getString(R.string.rx_address), 14f, Ui.MUTED).also { Ui.centered(it) }, Ui.lp(this, 0))
+        addressText = Ui.text(this, "", 32f, Color.WHITE, true).also { Ui.centered(it) }
         addressText.background = Ui.bg(this, Ui.CARD, 16, 1, Ui.RED_DARK)
         addressText.setPadding(Ui.dp(this, 18), Ui.dp(this, 8), Ui.dp(this, 18), Ui.dp(this, 8))
-        panel.addView(addressText, Ui.lp(this, 4))
-        panel.addView(Ui.text(this, getString(R.string.rx_steps), 15f, Color.WHITE), Ui.lp(this, 14))
+        colAddr.addView(addressText, Ui.lp(this, 4))
+        colAddr.addView(Ui.button(this, getString(R.string.up_check), false) { Updater.checkNow(this) }, Ui.lp(this, 14))
+        colAddr.addView(Ui.button(this, getString(R.string.about), false) { Ui.showAbout(this) }, Ui.lp(this, 8))
 
-        val btns = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER }
-        btns.addView(Ui.button(this, getString(R.string.up_check), false) { Updater.checkNow(this) })
-        btns.addView(Ui.button(this, getString(R.string.about), false) { Ui.showAbout(this) },
-            LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { marginStart = Ui.dp(this@ReceiverActivity, 10) })
-        panel.addView(btns, Ui.lp(this, 16))
-        panel.addView(Ui.text(this, getString(R.string.rx_iphone_note), 13f, Ui.MUTED).also { Ui.centered(it) }, Ui.lp(this, 12))
+        panel.addView(colInfo, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1.25f))
+        panel.addView(colAddr, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply { marginStart = Ui.dp(this@ReceiverActivity, 22) })
 
         infoPanel = ScrollView(this).apply { addView(panel); isFillViewport = true; setBackgroundColor(Ui.BG) }
         root.addView(infoPanel, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))

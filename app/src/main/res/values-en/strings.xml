@@ -28,8 +28,8 @@
     <string name="rx_change_mode">Change mode</string>
     <string name="tx_title">Cast phone screen</string>
     <string name="tx_found">Nearby screens</string>
-    <string name="tx_searching">Looking for car screens…</string>
-    <string name="tx_manual">Or type the car screen address</string>
+    <string name="tx_searching">Looking for car and TV screens…</string>
+    <string name="tx_manual">Or type the screen address (car or TV)</string>
     <string name="tx_connect">Connect</string>
     <string name="tx_stop">Stop casting</string>
     <string name="tx_casting">Casting to %1$s</string>

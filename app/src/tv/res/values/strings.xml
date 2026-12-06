@@ -2,4 +2,7 @@
 <resources>
     <string name="app_name">IBRA CARLINK TV</string>
     <string name="edition_label">نسخة خاصة بالتلفزيون أندرويد و TV Box 📺</string>
+    <string name="rx_address">عنوان شاشة التلفزيون</string>
+    <string name="rx_no_network">التلفزيون مو مربوط بأي شبكة واي فاي</string>
+    <string name="rx_steps">١. اربط التلفزيون والتلفون على نفس الواي فاي (أو اربط التلفزيون على هوتسبوت التلفون).\n٢. نزّل نسخة الموبايل من IBRA CARLINK على التلفون وافتحها.\n٣. اختار هذا التلفزيون من القائمة أو اكتب العنوان.</string>
 </resources>
