@@ -133,7 +133,7 @@ class ReceiverActivity : Activity(), SurfaceHolder.Callback {
         side("■") { sendKey(Proto.KEY_RECENTS) }
         side("✕") { channel?.close() }
         root.addView(sideBar, FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT,
-            Gravity.START or Gravity.CENTER_VERTICAL).apply { marginStart = Ui.dp(this, 6) })
+            Gravity.START or Gravity.CENTER_VERTICAL).apply { marginStart = Ui.dp(this@ReceiverActivity, 6) })
 
         setContentView(root)
         hideSystemUi()
