@@ -46,7 +46,10 @@ jobs:
           [ -d test-report ] || exit 0
           git config user.name "ibrata2"
           git config user.email "ibrata2@users.noreply.github.com"
+          cp -r test-report /tmp/test-report
+          git fetch -q origin main
+          git reset -q --hard FETCH_HEAD
+          rm -rf test-report && cp -r /tmp/test-report test-report
           git add test-report
           git commit -m "Test report" || exit 0
-          git pull --rebase -q || true
-          git push
+          git push origin HEAD:main

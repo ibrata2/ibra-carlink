@@ -91,6 +91,10 @@ jobs:
           ls screenshots/*.png || exit 0
           git config user.name "ibrata2"
           git config user.email "ibrata2@users.noreply.github.com"
+          cp -r screenshots /tmp/screenshots
+          git fetch -q origin main
+          git reset -q --hard FETCH_HEAD
+          rm -rf screenshots && cp -r /tmp/screenshots screenshots
           git add screenshots
           git commit -m "Screenshots ${{ steps.ver.outputs.v }}" || exit 0
-          git push
+          git push origin HEAD:main

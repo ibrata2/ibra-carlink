@@ -188,7 +188,9 @@ if [ "$sz" -gt 50 ]; then
 else
   bad "خادم AirPlay ما جاوب على المنفذ 7000"
 fi
-$R logcat -d | grep -iE "AirPlay|raop|uxplay" | tail -30 > $OUT/airplay-log.txt
+$R logcat -d | grep -iE "AirPlay|raop|uxplay|dnssd|httpd|IBRA" | tail -80 > $OUT/airplay-log.txt
+echo "---- listening sockets (7000 = 1B58, 7100 = 1BBC)"; $R shell cat /proc/net/tcp /proc/net/tcp6 | grep -iE ":1B58|:1BBC" | head
+echo "---- airplay log"; tail -40 $OUT/airplay-log.txt
 tap "$R" "شاشة الآيفون"; sleep 6
 shot "$R" "41-iphone-screen"
 $R shell input keyevent 4; sleep 2
@@ -212,7 +214,7 @@ shot "$T" "32-phone-discovery"
 has "$T" "sdk_gphone" && ok "التلفون يلگى الشاشات القريبة تلقائياً (بدون كتابة عنوان)" || note "الاكتشاف التلقائي ما ظهر بالمحاكي"
 
 sec "الشي اللي ما ينفحص على المحاكي"
-note "الآيفون: ما مدعوم بهذي النسخة — يحتاج إضافة مستقبل AirPlay."
+note "الآيفون: البث الحقيقي من آيفون ما ينفحص على المحاكي (ماكو آيفون وهمي يسوي Screen Mirroring) — ينفحص على جهاز حقيقي."
 note "الصوت: يطلع من بلوتوث السيارة العادي، التطبيق ما ينقل الصوت."
 
 echo "" >> $REP
