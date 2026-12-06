@@ -1,55 +1,55 @@
 --------- beginning of kernel
 --------- beginning of main
 --------- beginning of system
-12-06 12:00:45.307  3837  5715 E MediaCodec: Codec reported err 0xffffffea, actionCode 0, while in state 3
-12-06 12:00:45.308  3837  5708 E MediaCodec: configure failed with err 0xffffffea, resetting...
-12-06 12:00:45.311  3837  5708 W IBRA-CARLINK: encoder OMX.google.h264.encoder 288x640 variant 0 failed: java.lang.IllegalArgumentException
-12-06 12:00:45.356  3837  5708 I IBRA-CARLINK: encoder OMX.google.h264.encoder 288x640 variant 1
-12-06 12:02:08.239  3837  7368 E MediaCodec: Codec reported err 0xffffffea, actionCode 0, while in state 3
-12-06 12:02:08.239  3837  5708 E MediaCodec: configure failed with err 0xffffffea, resetting...
-12-06 12:02:08.320  3837  5708 W IBRA-CARLINK: encoder OMX.google.h264.encoder 640x288 variant 0 failed: java.lang.IllegalArgumentException
-12-06 12:02:08.397  3837  5708 I IBRA-CARLINK: encoder OMX.google.h264.encoder 640x288 variant 1
-12-06 12:02:16.552  3837  7442 E MediaCodec: Codec reported err 0xffffffea, actionCode 0, while in state 3
-12-06 12:02:16.552  3837  5708 E MediaCodec: configure failed with err 0xffffffea, resetting...
-12-06 12:02:16.614  3837  5708 W IBRA-CARLINK: encoder OMX.google.h264.encoder 288x640 variant 0 failed: java.lang.IllegalArgumentException
-12-06 12:02:16.684  3837  5708 I IBRA-CARLINK: encoder OMX.google.h264.encoder 288x640 variant 1
-12-06 12:02:29.980  3837  5708 E IBRA-CARLINK: cast session failed
-12-06 12:02:29.980  3837  5708 E IBRA-CARLINK: java.net.SocketException: Broken pipe
-12-06 12:02:29.980  3837  5708 E IBRA-CARLINK: 	at java.net.SocketOutputStream.socketWrite0(Native Method)
-12-06 12:02:29.980  3837  5708 E IBRA-CARLINK: 	at java.net.SocketOutputStream.socketWrite(SocketOutputStream.java:117)
-12-06 12:02:29.980  3837  5708 E IBRA-CARLINK: 	at java.net.SocketOutputStream.write(SocketOutputStream.java:161)
-12-06 12:02:29.980  3837  5708 E IBRA-CARLINK: 	at java.io.BufferedOutputStream.flushBuffer(BufferedOutputStream.java:82)
-12-06 12:02:29.980  3837  5708 E IBRA-CARLINK: 	at java.io.BufferedOutputStream.flush(BufferedOutputStream.java:140)
-12-06 12:02:29.980  3837  5708 E IBRA-CARLINK: 	at java.io.DataOutputStream.flush(DataOutputStream.java:123)
-12-06 12:02:29.980  3837  5708 E IBRA-CARLINK: 	at com.ibraprogram.carlink.Channel.sendFrame(Proto.kt:80)
-12-06 12:02:29.980  3837  5708 E IBRA-CARLINK: 	at com.ibraprogram.carlink.CastService.session(CastService.kt:233)
-12-06 12:02:29.980  3837  5708 E IBRA-CARLINK: 	at com.ibraprogram.carlink.CastService.onStartCommand$lambda$0(CastService.kt:70)
-12-06 12:02:29.980  3837  5708 E IBRA-CARLINK: 	at com.ibraprogram.carlink.CastService.$r8$lambda$ZBN20gakT5BQV-5xUetmgmNuSYM(Unknown Source:0)
-12-06 12:02:29.980  3837  5708 E IBRA-CARLINK: 	at com.ibraprogram.carlink.CastService$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
-12-06 12:02:29.980  3837  5708 E IBRA-CARLINK: 	at java.lang.Thread.run(Thread.java:923)
-12-06 12:03:06.660  3837  7805 E MediaCodec: Codec reported err 0xffffffea, actionCode 0, while in state 3
-12-06 12:03:06.660  3837  7803 E MediaCodec: configure failed with err 0xffffffea, resetting...
-12-06 12:03:06.662  3837  7803 W IBRA-CARLINK: encoder OMX.google.h264.encoder 288x640 variant 0 failed: java.lang.IllegalArgumentException
-12-06 12:03:06.669  3837  7803 I IBRA-CARLINK: encoder OMX.google.h264.encoder 288x640 variant 1
-12-06 12:03:30.521  3837  8126 E MediaCodec: Codec reported err 0xffffffea, actionCode 0, while in state 3
-12-06 12:03:30.521  3837  7803 E MediaCodec: configure failed with err 0xffffffea, resetting...
-12-06 12:03:30.681  3837  7803 W IBRA-CARLINK: encoder OMX.google.h264.encoder 1072x496 variant 0 failed: java.lang.IllegalArgumentException
-12-06 12:03:30.898  3837  7803 I IBRA-CARLINK: encoder OMX.google.h264.encoder 1072x496 variant 1
-12-06 12:03:41.633  3837  8193 E MediaCodec: Codec reported err 0xffffffea, actionCode 0, while in state 3
-12-06 12:03:41.633  3837  7803 E MediaCodec: configure failed with err 0xffffffea, resetting...
-12-06 12:03:41.662  3837  7803 W IBRA-CARLINK: encoder OMX.google.h264.encoder 288x640 variant 0 failed: java.lang.IllegalArgumentException
-12-06 12:03:41.741  3837  7803 I IBRA-CARLINK: encoder OMX.google.h264.encoder 288x640 variant 1
-12-06 12:03:51.907  3837  7803 E IBRA-CARLINK: cast session failed
-12-06 12:03:51.907  3837  7803 E IBRA-CARLINK: java.net.SocketException: Broken pipe
-12-06 12:03:51.907  3837  7803 E IBRA-CARLINK: 	at java.net.SocketOutputStream.socketWrite0(Native Method)
-12-06 12:03:51.907  3837  7803 E IBRA-CARLINK: 	at java.net.SocketOutputStream.socketWrite(SocketOutputStream.java:117)
-12-06 12:03:51.907  3837  7803 E IBRA-CARLINK: 	at java.net.SocketOutputStream.write(SocketOutputStream.java:161)
-12-06 12:03:51.907  3837  7803 E IBRA-CARLINK: 	at java.io.BufferedOutputStream.flushBuffer(BufferedOutputStream.java:82)
-12-06 12:03:51.907  3837  7803 E IBRA-CARLINK: 	at java.io.BufferedOutputStream.flush(BufferedOutputStream.java:140)
-12-06 12:03:51.907  3837  7803 E IBRA-CARLINK: 	at java.io.DataOutputStream.flush(DataOutputStream.java:123)
-12-06 12:03:51.907  3837  7803 E IBRA-CARLINK: 	at com.ibraprogram.carlink.Channel.send(Proto.kt:68)
-12-06 12:03:51.907  3837  7803 E IBRA-CARLINK: 	at com.ibraprogram.carlink.CastService.session(CastService.kt:238)
-12-06 12:03:51.907  3837  7803 E IBRA-CARLINK: 	at com.ibraprogram.carlink.CastService.onStartCommand$lambda$0(CastService.kt:70)
-12-06 12:03:51.907  3837  7803 E IBRA-CARLINK: 	at com.ibraprogram.carlink.CastService.$r8$lambda$ZBN20gakT5BQV-5xUetmgmNuSYM(Unknown Source:0)
-12-06 12:03:51.907  3837  7803 E IBRA-CARLINK: 	at com.ibraprogram.carlink.CastService$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
-12-06 12:03:51.907  3837  7803 E IBRA-CARLINK: 	at java.lang.Thread.run(Thread.java:923)
+12-06 12:12:50.156  3983  5701 E MediaCodec: Codec reported err 0xffffffea, actionCode 0, while in state 3
+12-06 12:12:50.156  3983  5695 E MediaCodec: configure failed with err 0xffffffea, resetting...
+12-06 12:12:50.159  3983  5695 W IBRA-CARLINK: encoder OMX.google.h264.encoder 288x640 variant 0 failed: java.lang.IllegalArgumentException
+12-06 12:12:50.196  3983  5695 I IBRA-CARLINK: encoder OMX.google.h264.encoder 288x640 variant 1
+12-06 12:14:19.899  3983  7403 E MediaCodec: Codec reported err 0xffffffea, actionCode 0, while in state 3
+12-06 12:14:19.909  3983  5695 E MediaCodec: configure failed with err 0xffffffea, resetting...
+12-06 12:14:19.928  3983  5695 W IBRA-CARLINK: encoder OMX.google.h264.encoder 640x288 variant 0 failed: java.lang.IllegalArgumentException
+12-06 12:14:19.999  3983  5695 I IBRA-CARLINK: encoder OMX.google.h264.encoder 640x288 variant 1
+12-06 12:14:28.055  3983  7640 E MediaCodec: Codec reported err 0xffffffea, actionCode 0, while in state 3
+12-06 12:14:28.055  3983  5695 E MediaCodec: configure failed with err 0xffffffea, resetting...
+12-06 12:14:28.072  3983  5695 W IBRA-CARLINK: encoder OMX.google.h264.encoder 288x640 variant 0 failed: java.lang.IllegalArgumentException
+12-06 12:14:28.096  3983  5695 I IBRA-CARLINK: encoder OMX.google.h264.encoder 288x640 variant 1
+12-06 12:14:41.754  3983  5695 E IBRA-CARLINK: cast session failed
+12-06 12:14:41.754  3983  5695 E IBRA-CARLINK: java.net.SocketException: Broken pipe
+12-06 12:14:41.754  3983  5695 E IBRA-CARLINK: 	at java.net.SocketOutputStream.socketWrite0(Native Method)
+12-06 12:14:41.754  3983  5695 E IBRA-CARLINK: 	at java.net.SocketOutputStream.socketWrite(SocketOutputStream.java:117)
+12-06 12:14:41.754  3983  5695 E IBRA-CARLINK: 	at java.net.SocketOutputStream.write(SocketOutputStream.java:161)
+12-06 12:14:41.754  3983  5695 E IBRA-CARLINK: 	at java.io.BufferedOutputStream.flushBuffer(BufferedOutputStream.java:82)
+12-06 12:14:41.754  3983  5695 E IBRA-CARLINK: 	at java.io.BufferedOutputStream.flush(BufferedOutputStream.java:140)
+12-06 12:14:41.754  3983  5695 E IBRA-CARLINK: 	at java.io.DataOutputStream.flush(DataOutputStream.java:123)
+12-06 12:14:41.754  3983  5695 E IBRA-CARLINK: 	at com.ibraprogram.carlink.Channel.sendFrame(Proto.kt:80)
+12-06 12:14:41.754  3983  5695 E IBRA-CARLINK: 	at com.ibraprogram.carlink.CastService.session(CastService.kt:233)
+12-06 12:14:41.754  3983  5695 E IBRA-CARLINK: 	at com.ibraprogram.carlink.CastService.onStartCommand$lambda$0(CastService.kt:70)
+12-06 12:14:41.754  3983  5695 E IBRA-CARLINK: 	at com.ibraprogram.carlink.CastService.$r8$lambda$ZBN20gakT5BQV-5xUetmgmNuSYM(Unknown Source:0)
+12-06 12:14:41.754  3983  5695 E IBRA-CARLINK: 	at com.ibraprogram.carlink.CastService$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+12-06 12:14:41.754  3983  5695 E IBRA-CARLINK: 	at java.lang.Thread.run(Thread.java:923)
+12-06 12:15:18.325  3983  7861 E MediaCodec: Codec reported err 0xffffffea, actionCode 0, while in state 3
+12-06 12:15:18.325  3983  7859 E MediaCodec: configure failed with err 0xffffffea, resetting...
+12-06 12:15:18.348  3983  7859 W IBRA-CARLINK: encoder OMX.google.h264.encoder 288x640 variant 0 failed: java.lang.IllegalArgumentException
+12-06 12:15:18.359  3983  7859 I IBRA-CARLINK: encoder OMX.google.h264.encoder 288x640 variant 1
+12-06 12:15:42.039  3983  8185 E MediaCodec: Codec reported err 0xffffffea, actionCode 0, while in state 3
+12-06 12:15:42.039  3983  7859 E MediaCodec: configure failed with err 0xffffffea, resetting...
+12-06 12:15:42.040  3983  7859 W IBRA-CARLINK: encoder OMX.google.h264.encoder 1072x496 variant 0 failed: java.lang.IllegalArgumentException
+12-06 12:15:42.238  3983  7859 I IBRA-CARLINK: encoder OMX.google.h264.encoder 1072x496 variant 1
+12-06 12:15:52.894  3983  8256 E MediaCodec: Codec reported err 0xffffffea, actionCode 0, while in state 3
+12-06 12:15:52.894  3983  7859 E MediaCodec: configure failed with err 0xffffffea, resetting...
+12-06 12:15:52.896  3983  7859 W IBRA-CARLINK: encoder OMX.google.h264.encoder 288x640 variant 0 failed: java.lang.IllegalArgumentException
+12-06 12:15:52.908  3983  7859 I IBRA-CARLINK: encoder OMX.google.h264.encoder 288x640 variant 1
+12-06 12:16:00.146  3983  7859 E IBRA-CARLINK: cast session failed
+12-06 12:16:00.146  3983  7859 E IBRA-CARLINK: java.net.SocketException: Broken pipe
+12-06 12:16:00.146  3983  7859 E IBRA-CARLINK: 	at java.net.SocketOutputStream.socketWrite0(Native Method)
+12-06 12:16:00.146  3983  7859 E IBRA-CARLINK: 	at java.net.SocketOutputStream.socketWrite(SocketOutputStream.java:117)
+12-06 12:16:00.146  3983  7859 E IBRA-CARLINK: 	at java.net.SocketOutputStream.write(SocketOutputStream.java:161)
+12-06 12:16:00.146  3983  7859 E IBRA-CARLINK: 	at java.io.BufferedOutputStream.flushBuffer(BufferedOutputStream.java:82)
+12-06 12:16:00.146  3983  7859 E IBRA-CARLINK: 	at java.io.BufferedOutputStream.flush(BufferedOutputStream.java:140)
+12-06 12:16:00.146  3983  7859 E IBRA-CARLINK: 	at java.io.DataOutputStream.flush(DataOutputStream.java:123)
+12-06 12:16:00.146  3983  7859 E IBRA-CARLINK: 	at com.ibraprogram.carlink.Channel.sendFrame(Proto.kt:80)
+12-06 12:16:00.146  3983  7859 E IBRA-CARLINK: 	at com.ibraprogram.carlink.CastService.session(CastService.kt:233)
+12-06 12:16:00.146  3983  7859 E IBRA-CARLINK: 	at com.ibraprogram.carlink.CastService.onStartCommand$lambda$0(CastService.kt:70)
+12-06 12:16:00.146  3983  7859 E IBRA-CARLINK: 	at com.ibraprogram.carlink.CastService.$r8$lambda$ZBN20gakT5BQV-5xUetmgmNuSYM(Unknown Source:0)
+12-06 12:16:00.146  3983  7859 E IBRA-CARLINK: 	at com.ibraprogram.carlink.CastService$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+12-06 12:16:00.146  3983  7859 E IBRA-CARLINK: 	at java.lang.Thread.run(Thread.java:923)
