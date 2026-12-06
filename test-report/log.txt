@@ -4,9 +4,10 @@ PASS: تثبيت نسخة الموبايل
 8787
 PASS: شاشة السيارة تفتح وتنتظر التلفون وتعرض عنوانها
 PASS: مكتوب عليها: نسخة خاصة بشاشة السيارة
-NOTE: حالة التحكم ما انقرت
-accessibility: null
-     Crashed services:{{com.ibraprogram.carlink.phone/com.ibraprogram.carlink.ControlService}}]
+PASS: التحكم باللمس مفعّل بالتلفون
+accessibility: com.ibraprogram.carlink.phone/com.ibraprogram.carlink.ControlService
+     Bound services:{Service[label=IBRA CARLINK Phone, feedbackType[FEEDBACK_GENERIC], capabilities=32, eventTypes=TYPE_WINDOW_STATE_CHANGED, notificationTimeout=100, requestA11yBtn=false]}
+     Enabled services:{{com.ibraprogram.carlink.phone/com.ibraprogram.carlink.ControlService}}
 FAIL: شاشة التلفون ما طلعت على السيارة
 FAIL: تطبيق الإعدادات ما طلع على السيارة
 Warning: Activity not started, its current task has been brought to the front
@@ -14,9 +15,8 @@ PASS: تم تسجيل فيديو من شاشة السيارة أثناء الا�
 Warning: Activity not started, its current task has been brought to the front
 FAIL: اللمس من شاشة السيارة ما اشتغل
 FAIL: زر الرجوع ما اشتغل
-FAIL: زر الرئيسية ما اشتغل
-NOTE: السحب انرسل بس ما تأكدت قائمة التطبيقات انفتحت
-Warning: Activity not started, its current task has been brought to the front
+PASS: زر الرئيسية ● يشتغل
+PASS: السحب من شاشة السيارة يشتغل (فتح قائمة التطبيقات)
 FAIL: التدوير ما تعدل
 PASS: قطع الاتصال من شاشة السيارة يرجعها لشاشة الانتظار
 PASS: التلفون عرف إن البث توقف
@@ -42,14 +42,14 @@ NOTE: الصوت: يطلع من بلوتوث السيارة العادي، ال�
 ## شاشة السيارة 🚗 + موبايل أندرويد 📱 (شاشة 1024×600)
 - ✅ شاشة السيارة تفتح وتنتظر التلفون وتعرض عنوانها
 - ✅ مكتوب عليها: نسخة خاصة بشاشة السيارة
-- ℹ️ حالة التحكم ما انقرت
+- ✅ التحكم باللمس مفعّل بالتلفون
 - ❌ شاشة التلفون ما طلعت على السيارة
 - ❌ تطبيق الإعدادات ما طلع على السيارة
 - ✅ تم تسجيل فيديو من شاشة السيارة أثناء الاستخدام
 - ❌ اللمس من شاشة السيارة ما اشتغل
 - ❌ زر الرجوع ما اشتغل
-- ❌ زر الرئيسية ما اشتغل
-- ℹ️ السحب انرسل بس ما تأكدت قائمة التطبيقات انفتحت
+- ✅ زر الرئيسية ● يشتغل
+- ✅ السحب من شاشة السيارة يشتغل (فتح قائمة التطبيقات)
 - ❌ التدوير ما تعدل
 - ✅ قطع الاتصال من شاشة السيارة يرجعها لشاشة الانتظار
 - ✅ التلفون عرف إن البث توقف
@@ -73,4 +73,4 @@ NOTE: الصوت: يطلع من بلوتوث السيارة العادي، ال�
 - ℹ️ الآيفون: ما مدعوم بهذي النسخة — يحتاج إضافة مستقبل AirPlay.
 - ℹ️ الصوت: يطلع من بلوتوث السيارة العادي، التطبيق ما ينقل الصوت.
 
-**النتيجة: 14 نجح — 9 فشل**
+**النتيجة: 17 نجح — 8 فشل**
