@@ -1,0 +1,5 @@
+--------- beginning of kernel
+--------- beginning of main
+--------- beginning of system
+12-06 11:26:14.925  5116  5852 E MediaCodec: Codec reported err 0xffffffea, actionCode 0, while in state 3
+12-06 11:26:14.926  5116  5848 E MediaCodec: configure failed with err 0xffffffea, resetting...
