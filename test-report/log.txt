@@ -35,10 +35,55 @@ PASS: خدمة استقبال الآيفون (AirPlay) شغالة بالخلفي
 7000
 airplay /info bytes: 0
 FAIL: خادم AirPlay ما جاوب على المنفذ 7000
+---- listening sockets (7000 = 1B58, 7100 = 1BBC)
+   0: 00000000:1B58 00000000:0000 0A 00000000:00000000 00:00000000 00000000 10167        0 161205 1 0000000000000000 100 0 0 10 0                    
+   1: 0100007F:E9E5 0100007F:1B58 06 00000000:00000000 03:00001747 00000000     0        0 0 3 0000000000000000                                      
+   0: 00000000000000000000000000000000:1B58 00000000000000000000000000000000:0000 0A 00000000:00000000 00:00000000 00000000 10167        0 161206 1 0000000000000000 100 0 0 10 0
+---- airplay log
+12-06 13:48:23.803  6882  6928 D ProfileInstaller: Skipping profile installation for com.ibraprogram.carlink
+12-06 13:48:25.879  6938  6938 I .android.gms.u: The ClassLoaderContext is a special shared library.
+12-06 13:48:25.881  6938  6938 I .android.gms.u: The ClassLoaderContext is a special shared library.
+12-06 13:48:25.881  6938  6938 D nativeloader: classloader namespace configured for unbundled product apk. library_path=/product/priv-app/PrebuiltGmsCore/lib/x86_64:/product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64:/product/lib64:/system/product/lib64
+12-06 13:48:25.989  6955  6955 I .apps.messagin: The ClassLoaderContext is a special shared library.
+12-06 13:48:25.990  6955  6955 I .apps.messagin: The ClassLoaderContext is a special shared library.
+12-06 13:48:25.991  6955  6955 D nativeloader: classloader namespace configured for unbundled product apk. library_path=/product/app/PrebuiltBugle/lib/x86:/product/app/PrebuiltBugle/PrebuiltBugle.apk!/lib/x86:/product/lib:/system/product/lib
+12-06 13:48:26.027  6955  6955 I MultiDex: VM has multidex support, MultiDex support library is disabled.
+12-06 13:48:26.027  6955  6955 I MultiDex: VM has multidex support, MultiDex support library is disabled.
+12-06 13:48:26.107  6955  7015 W LibraryVersion: Failed to get app version for libraryName: firebase-iid
+12-06 13:48:26.144  1938  2218 W CorpusConfigHelper: 	at com.google.android.libraries.gsa.l.a.l.call(Unknown Source:2)
+12-06 13:48:26.167  6955  7024 I CarrierServices: [105] wdp.b: Reinitialize CSLib Flags: com.google.android.ims.library
+12-06 13:48:26.235  1938  2210 W CorpusConfigHelper: 	at com.google.android.libraries.gsa.l.a.l.call(Unknown Source:2)
+12-06 13:48:26.266  6955  7024 I BugleRcsEngine: [105] vwt.a: Initializing Carrier Services Library.
+12-06 13:48:26.266  6955  7024 I BugleRcsEngine: [105] wdp.b: Reinitialize CSLib Flags: com.google.android.ims.library
+12-06 13:48:26.274  6955  7026 I BuglePhenotype: onReceive for cslib package [CONTEXT package_name="com.google.android.ims.library" ]
+12-06 13:48:26.277  6955  6955 W ConfigurationUpdatedRec: Received update for unknown package com.google.android.ims.library
+12-06 13:48:26.343  6955  7027 I BugleRcsEngine: [108] wdp.b: Reinitialize CSLib Flags: com.google.android.ims.library
+12-06 13:48:26.499  6955  6955 I BugleRcsEngine: [2] wdp.b: Reinitialize CSLib Flags: com.google.android.ims.library
+12-06 13:48:26.518  6955  7028 I BuglePhenotype: Notify about updates in current package [CONTEXT current_package_name="com.google.android.ims.library" ]
+12-06 13:48:26.519  2828  7066 I CarrierServices: [102] czm.b: Reinitialize CSLib Flags: com.google.android.ims.library
+12-06 13:48:26.657  1938  2210 W CorpusConfigHelper: 	at com.google.android.libraries.gsa.l.a.l.call(Unknown Source:2)
+12-06 13:48:29.680  7080  7080 I app_process: The ClassLoaderContext is a special shared library.
+12-06 13:48:29.681  7080  7080 I app_process: The ClassLoaderContext is a special shared library.
+12-06 13:48:31.208  6882  6917 I AirPlayService: Sender connected (1)
+12-06 13:48:31.208   493  1755 I ActivityTaskManager: START u0 {flg=0x10020000 cmp=com.ibraprogram.carlink/io.github.jqssun.airplay.MainActivity} from uid 10167
+12-06 13:48:31.214  6882  6917 E AirPlayNative: airplay_video playlist  not found
+12-06 13:48:31.512  6955  7026 I cr_CronetLibraryLoader: Cronet version: 81.0.4044.96, arch: i686
+12-06 13:48:31.551   493   533 I ActivityTaskManager: Displayed com.ibraprogram.carlink/io.github.jqssun.airplay.MainActivity: +341ms
+12-06 13:48:31.554  6955  7024 D MddListenableWorkerFactory: createWorker for class: com.google.android.libraries.mdi.download.workmanager.workers.PeriodicWorker
+12-06 13:48:31.558  6955  7024 D MddListenableWorkerFactory: createWorker for class: com.google.android.libraries.mdi.download.workmanager.workers.PeriodicWorker
+12-06 13:48:31.565  6955  7024 D MddListenableWorkerFactory: createWorker for class: com.google.android.libraries.mdi.download.workmanager.workers.PeriodicWorker
+12-06 13:48:31.790  6955  7027 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=8e934f14-3b62-44e6-a061-01e397535afe, tags={ MDD.MAINTENANCE.PERIODIC.GCM.TASK, com.google.android.libraries.mdi.download.workmanager.workers.PeriodicWorker } ]
+12-06 13:48:34.299  6955  7136 I .apps.messagin: The ClassLoaderContext is a special shared library.
+12-06 13:48:34.310  6955  7136 I .apps.messagin: The ClassLoaderContext is a special shared library.
+12-06 13:48:34.313  6955  7136 D nativeloader: classloader namespace configured for unbundled product apk. library_path=/product/priv-app/PrebuiltGmsCore/lib/x86:/product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86:/product/lib:/system/product/lib
+12-06 13:48:39.211  6882  6917 I AirPlayService: Sender disconnected (0)
+12-06 13:48:39.211  6882  6917 I AirPlayNative: video_flush
+12-06 13:48:39.414   710   710 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|com.ibraprogram.carlink|1|null|10167
+12-06 13:48:39.414   710   710 D InterruptionStateProvider: No heads up: unimportant notification: 0|com.ibraprogram.carlink|1|null|10167
 PASS: البحث عن تحديث يشتغل (عندك أحدث نسخة)
 PASS: قسم حول بيه اسمك والروابط
 PASS: التلفون يلگى الشاشات القريبة تلقائياً (بدون كتابة عنوان)
-NOTE: الآيفون: ما مدعوم بهذي النسخة — يحتاج إضافة مستقبل AirPlay.
+NOTE: الآيفون: البث الحقيقي من آيفون ما ينفحص على المحاكي (ماكو آيفون وهمي يسوي Screen Mirroring) — ينفحص على جهاز حقيقي.
 NOTE: الصوت: يطلع من بلوتوث السيارة العادي، التطبيق ما ينقل الصوت.
 # IBRA CARLINK — end-to-end test
 
@@ -83,7 +128,7 @@ NOTE: الصوت: يطلع من بلوتوث السيارة العادي، ال�
 - ✅ التلفون يلگى الشاشات القريبة تلقائياً (بدون كتابة عنوان)
 
 ## الشي اللي ما ينفحص على المحاكي
-- ℹ️ الآيفون: ما مدعوم بهذي النسخة — يحتاج إضافة مستقبل AirPlay.
+- ℹ️ الآيفون: البث الحقيقي من آيفون ما ينفحص على المحاكي (ماكو آيفون وهمي يسوي Screen Mirroring) — ينفحص على جهاز حقيقي.
 - ℹ️ الصوت: يطلع من بلوتوث السيارة العادي، التطبيق ما ينقل الصوت.
 
 **النتيجة: 28 نجح — 1 فشل**
