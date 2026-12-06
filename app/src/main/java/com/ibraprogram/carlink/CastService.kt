@@ -12,6 +12,8 @@ import android.hardware.display.DisplayManager
 import android.hardware.display.VirtualDisplay
 import android.media.MediaCodec
 import android.media.MediaCodecInfo
+import android.media.MediaCodecList
+import android.util.Log
 import android.media.MediaFormat
 import android.media.projection.MediaProjection
 import android.media.projection.MediaProjectionManager
@@ -107,20 +109,67 @@ class CastService : BaseService() {
         return a16(phoneW * scale) to a16(phoneH * scale)
     }
 
-    private fun newEncoder(w: Int, h: Int): Pair<MediaCodec, Surface> {
-        val fmt = MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC, w, h).apply {
+    private class Enc(val codec: MediaCodec, val input: Surface, val w: Int, val h: Int)
+
+    private fun isSoftware(i: MediaCodecInfo): Boolean =
+        if (Build.VERSION.SDK_INT >= 29) i.isSoftwareOnly
+        else i.name.startsWith("OMX.google.") || i.name.startsWith("c2.android.")
+
+    /** Round a size to what this encoder accepts. */
+    private fun fit(caps: MediaCodecInfo.VideoCapabilities?, w0: Int, h0: Int): Pair<Int, Int> {
+        if (caps == null) return w0 to h0
+        val aw = maxOf(16, caps.widthAlignment); val ah = maxOf(16, caps.heightAlignment)
+        fun al(v: Int, a: Int) = maxOf(a, (v / a) * a)
+        var w = al(w0, aw); var h = al(h0, ah)
+        val wr = caps.supportedWidths; val hr = caps.supportedHeights
+        w = al(w.coerceIn(wr.lower, wr.upper), aw); h = al(h.coerceIn(hr.lower, hr.upper), ah)
+        if (!caps.isSizeSupported(w, h)) {
+            // keep aspect, try a few scales until the encoder accepts it
+            for (f in floatArrayOf(1.25f, 1.5f, 2f, 0.8f, 0.6f)) {
+                val tw = al((w0 * f).toInt(), aw); val th = al((h0 * f).toInt(), ah)
+                if (caps.isSizeSupported(tw, th)) return tw to th
+            }
+        }
+        return w to h
+    }
+
+    private fun format(w: Int, h: Int, variant: Int) =
+        MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC, w, h).apply {
             setInteger(MediaFormat.KEY_COLOR_FORMAT, MediaCodecInfo.CodecCapabilities.COLOR_FormatSurface)
             setInteger(MediaFormat.KEY_BIT_RATE, (w * h * 10).coerceIn(2_000_000, 10_000_000))
             setInteger(MediaFormat.KEY_FRAME_RATE, 30)
-            setInteger(MediaFormat.KEY_I_FRAME_INTERVAL, 2)
-            setLong(MediaFormat.KEY_REPEAT_PREVIOUS_FRAME_AFTER, 100_000L)
-            if (Build.VERSION.SDK_INT >= 30) setInteger(MediaFormat.KEY_LOW_LATENCY, 1)
+            setInteger(MediaFormat.KEY_I_FRAME_INTERVAL, if (variant >= 2) 1 else 2)
+            if (variant <= 1) setLong(MediaFormat.KEY_REPEAT_PREVIOUS_FRAME_AFTER, 100_000L)
+            if (variant == 0 && Build.VERSION.SDK_INT >= 30) setInteger(MediaFormat.KEY_LOW_LATENCY, 1)
         }
-        val enc = MediaCodec.createEncoderByType(MediaFormat.MIMETYPE_VIDEO_AVC)
-        enc.configure(fmt, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
-        val input = enc.createInputSurface()
-        enc.start()
-        return enc to input
+
+    /** Try every H.264 encoder (hardware first) with simpler settings until one starts. */
+    private fun newEncoder(w0: Int, h0: Int): Enc {
+        val mime = MediaFormat.MIMETYPE_VIDEO_AVC
+        val infos = MediaCodecList(MediaCodecList.REGULAR_CODECS).codecInfos
+            .filter { it.isEncoder && it.supportedTypes.any { t -> t.equals(mime, true) } }
+            .sortedBy { if (isSoftware(it)) 1 else 0 }
+        var last: Exception? = null
+        for (info in infos) {
+            val caps = try { info.getCapabilitiesForType(mime).videoCapabilities } catch (_: Exception) { null }
+            val (w, h) = fit(caps, w0, h0)
+            for (variant in 0..2) {
+                var c: MediaCodec? = null
+                try {
+                    c = MediaCodec.createByCodecName(info.name)
+                    c.configure(format(w, h, variant), null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
+                    val input = c.createInputSurface()
+                    c.start()
+                    Log.i(TAG, "encoder ${info.name} ${w}x$h variant $variant")
+                    return Enc(c, input, w, h)
+                } catch (e: Exception) {
+                    Log.w(TAG, "encoder ${info.name} ${w}x$h variant $variant failed: $e")
+                    try { c?.release() } catch (_: Exception) {}
+                    last = e
+                }
+            }
+        }
+        throw last ?: IllegalStateException("no H.264 encoder")
     }
 
     private fun session(host: String, id: Int) {
@@ -149,8 +198,9 @@ class CastService : BaseService() {
                 val dm = realMetrics()
                 val landscape = dm.widthPixels > dm.heightPixels
                 // car screen is used in its landscape orientation
-                val (vw, vh) = videoSize(dm.widthPixels, dm.heightPixels, carLong, carShort)
-                val (enc, input) = newEncoder(vw, vh)
+                val (w0, h0) = videoSize(dm.widthPixels, dm.heightPixels, carLong, carShort)
+                val e = newEncoder(w0, h0)
+                val enc = e.codec; val input = e.input; val vw = e.w; val vh = e.h
 
                 val vd = display
                 if (vd == null) {
@@ -197,6 +247,7 @@ class CastService : BaseService() {
                 try { input.release() } catch (_: Exception) {}
             }
         } catch (e: Exception) {
+            Log.e(TAG, "cast session failed", e)
             if (running) report(null, e.message ?: e.javaClass.simpleName)
         } finally {
             try { sock?.close() } catch (_: Exception) {}
@@ -253,6 +304,7 @@ class CastService : BaseService() {
     }
 
     companion object {
+        const val TAG = "IBRA-CARLINK"
         const val CH = "cast"
         const val ACTION_STOP = "stop"
         const val EXTRA_CODE = "code"

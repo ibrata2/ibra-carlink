@@ -1,9 +1,9 @@
 name: Full test (car / TV / phone)
 
 on:
-  push:
-    branches: [main]
-    paths: ['tests/**', '.github/workflows/e2e.yml']
+  workflow_run:
+    workflows: ["Build IBRA CARLINK"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -15,6 +15,8 @@ jobs:
     timeout-minutes: 70
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Enable KVM
         run: |

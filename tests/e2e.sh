@@ -2,7 +2,6 @@
 # Full end-to-end test on two emulators:
 #   emulator-5554 = car screen / TV (receiver)   emulator-5556 = Android phone (sender)
 # The phone reaches the car through the host: adb forward tcp:8787 on the car emulator, phone connects to 10.0.2.2.
-set -u
 OUT=test-report; mkdir -p $OUT
 REP=$OUT/results.md
 R="adb -s emulator-5554"; T="adb -s emulator-5556"
@@ -53,10 +52,17 @@ connect_phone() { # $1 = prefix for screenshots
   sleep 8
 }
 
-surface_ok() { # receiver shows a video surface bigger than 1px
-  dump "$R" s; local b; b=$(python3 tests/ui.py bounds /tmp/s.xml SurfaceView)
+surface_ok() { # receiver left the waiting screen and shows a video surface
+  dump "$R" s
+  python3 tests/ui.py has /tmp/s.xml "بانتظار التلفون" && return 1
+  local b; b=$(python3 tests/ui.py bounds /tmp/s.xml SurfaceView)
   [ -n "$b" ] || return 1
   set -- $b; [ $(( $3 - $1 )) -gt 100 ] && [ $(( $4 - $2 )) -gt 100 ]
+}
+wide() { # receiver video is wider than tall
+  dump "$R" w; local b; b=$(python3 tests/ui.py bounds /tmp/w.xml SurfaceView)
+  [ -n "$b" ] || return 1
+  set -- $b; [ $(( $3 - $1 )) -gt $(( $4 - $2 )) ]
 }
 
 touch_test() { # tap "Network & internet" on the phone by touching the car/TV screen
@@ -69,7 +75,7 @@ touch_test() { # tap "Network & internet" on the phone by touching the car/TV sc
     echo "phone point $p -> screen point $q"
     if [ -n "$q" ]; then $R shell input tap $q; sleep 4; fi
   fi
-  has "$T" "Airplane mode" || has "$T" "Internet" && has "$T" "Airplane"
+  has "$T" "Airplane"
 }
 
 # ================================================================ CAR
@@ -83,12 +89,19 @@ has "$R" "نسخة خاصة بشاشة السيارة" && ok "مكتوب علي�
 connect_phone "02"
 has "$T" "مفعّل ✓" && ok "التحكم باللمس مفعّل بالتلفون" || note "حالة التحكم ما انقرت"
 shot "$R" "03-car-mirroring-home"
-surface_ok && ok "الاتصال نجح وشاشة التلفون طلعت على شاشة السيارة" || bad "شاشة التلفون ما طلعت على السيارة"
-[ "$(busy 03-car-mirroring-home)" -gt 8 ] && ok "الصورة بيها محتوى (مو سودة)" || bad "الصورة سودة أو فارغة"
+echo "accessibility: $($T shell settings get secure enabled_accessibility_services)"
+$T shell dumpsys accessibility | grep -i -m3 carlink
+if surface_ok; then
+  ok "الاتصال نجح وشاشة التلفون طلعت على شاشة السيارة"
+  [ "$(busy 03-car-mirroring-home)" -gt 8 ] && ok "الصورة بيها محتوى (مو سودة)" || bad "الصورة سودة أو فارغة"
+else
+  bad "شاشة التلفون ما طلعت على السيارة"
+  shot "$T" "03-phone-error"
+fi
 
 $T shell am start -a android.settings.SETTINGS >/dev/null; sleep 4
 shot "$R" "04-car-settings"; shot "$T" "04-phone-settings"
-[ "$(busy 04-car-settings)" -gt 8 ] && ok "فتح تطبيق الإعدادات بالتلفون وطلع على السيارة" || bad "تطبيق الإعدادات ما طلع على السيارة"
+surface_ok && [ "$(busy 04-car-settings)" -gt 8 ] && ok "فتح تطبيق الإعدادات بالتلفون وطلع على السيارة" || bad "تطبيق الإعدادات ما طلع على السيارة"
 
 $T shell am start -n com.android.deskclock/.DeskClock >/dev/null 2>&1 || $T shell am start -a android.intent.action.SHOW_ALARMS >/dev/null 2>&1; sleep 4
 shot "$R" "05-car-clock-app"
@@ -112,7 +125,7 @@ tap "$R" "●"; sleep 3; shot "$R" "08-car-home-button"
 dump "$T" hm; grep -q "launcher" /tmp/hm.xml && ok "زر الرئيسية ● يشتغل" || bad "زر الرئيسية ما اشتغل"
 # swipe from the car screen (open app drawer)
 dump "$R" sw; b=$(python3 tests/ui.py bounds /tmp/sw.xml SurfaceView)
-if [ -n "$b" ]; then set -- $b; cx=$(( ($1+$3)/2 )); $R shell input swipe $cx $(( $4-40 )) $cx $(( $2+60 )) 500; sleep 3; fi
+if [ -n "$b" ]; then read l t r bt <<< "$b"; cx=$(( (l+r)/2 )); $R shell input swipe $cx $(( bt-40 )) $cx $(( t+60 )) 500; sleep 3; fi
 shot "$R" "09-car-swipe"; shot "$T" "09-phone-after-swipe"
 dump "$T" dr; grep -qiE "apps_list_view|Search apps|search_container_all_apps" /tmp/dr.xml && ok "السحب من شاشة السيارة يشتغل (فتح قائمة التطبيقات)" || note "السحب انرسل بس ما تأكدت قائمة التطبيقات انفتحت"
 $T shell input keyevent 3; sleep 2
@@ -121,8 +134,7 @@ $T shell input keyevent 3; sleep 2
 $T shell settings put system user_rotation 1; sleep 2
 $T shell am start -a android.settings.SETTINGS >/dev/null; sleep 7
 shot "$R" "10-car-phone-landscape"
-dump "$R" rot; b=$(python3 tests/ui.py bounds /tmp/rot.xml SurfaceView); set -- $b
-[ $(( $3-$1 )) -gt $(( $4-$2 )) ] && ok "تدوير التلفون بالعرض: الصورة تتعدل وتملأ الشاشة" || bad "التدوير ما تعدل"
+wide && ok "تدوير التلفون بالعرض: الصورة تتعدل وتملأ الشاشة" || bad "التدوير ما تعدل"
 $T shell settings put system user_rotation 0; sleep 6
 shot "$R" "11-car-phone-portrait-again"
 
@@ -150,11 +162,10 @@ shot "$R" "23-tv-mirroring"
 surface_ok && ok "التلفون انعرض على التلفزيون" || bad "التلفون ما انعرض على التلفزيون"
 $T shell am start -a android.settings.SETTINGS >/dev/null; sleep 4
 shot "$R" "24-tv-settings"
-[ "$(busy 24-tv-settings)" -gt 8 ] && ok "تطبيقات التلفون تطلع على التلفزيون" || bad "الصورة على التلفزيون فارغة"
+surface_ok && [ "$(busy 24-tv-settings)" -gt 8 ] && ok "تطبيقات التلفون تطلع على التلفزيون" || bad "الصورة على التلفزيون فارغة"
 $T shell settings put system user_rotation 1; sleep 2; $T shell am start -a android.settings.SETTINGS >/dev/null; sleep 7
 shot "$R" "25-tv-landscape"
-dump "$R" rot2; b=$(python3 tests/ui.py bounds /tmp/rot2.xml SurfaceView); set -- $b
-[ $(( $3-$1 )) -gt $(( $4-$2 )) ] && ok "تلفون بالعرض يملأ شاشة التلفزيون" || bad "التلفون بالعرض ما تعدل على التلفزيون"
+wide && ok "تلفون بالعرض يملأ شاشة التلفزيون" || bad "التلفون بالعرض ما تعدل على التلفزيون"
 $T shell settings put system user_rotation 0; sleep 3
 tap "$R" "✕"; sleep 3
 
@@ -171,9 +182,13 @@ tap "$R" "حول"; sleep 2
 shot "$R" "31-about"
 has "$R" "ابراهيم الخزرجي" && ok "قسم حول بيه اسمك والروابط" || bad "قسم حول ناقص"
 
+sec "الاكتشاف التلقائي"
+$T shell am start -W -n $PH/$MAIN >/dev/null; sleep 6
+shot "$T" "32-phone-discovery"
+has "$T" "sdk_gphone" && ok "التلفون يلگى الشاشات القريبة تلقائياً (بدون كتابة عنوان)" || note "الاكتشاف التلقائي ما ظهر بالمحاكي"
+
 sec "الشي اللي ما ينفحص على المحاكي"
 note "الآيفون: ما مدعوم بهذي النسخة — يحتاج إضافة مستقبل AirPlay."
-note "الاكتشاف التلقائي (قائمة الشاشات القريبة) ما ينفحص لأن كل محاكي بشبكة لحاله؛ الاتصال بالعنوان انفحص ونجح."
 note "الصوت: يطلع من بلوتوث السيارة العادي، التطبيق ما ينقل الصوت."
 
 echo "" >> $REP

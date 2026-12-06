@@ -290,7 +290,8 @@ class ReceiverActivity : BaseActivity(), SurfaceHolder.Callback {
                     Proto.T_PING -> {}
                 }
             }
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            android.util.Log.w("IBRA-CARLINK", "receiver session ended: $e")
         } finally {
             ch.close()
             if (channel === ch) {
