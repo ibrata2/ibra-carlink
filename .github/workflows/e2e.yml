@@ -27,22 +27,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh release download --repo ${{ github.repository }} --pattern '*.apk' --clobber && ls -la *.apk
 
-      - name: Add Android tools to PATH
-        run: |
-          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
-          echo "$ANDROID_HOME/emulator" >> "$GITHUB_PATH"
-
-      - name: Start two emulators
-        run: bash tests/emulators.sh
-
-      - name: Run end-to-end test
-        run: |
-          pip install pillow >/dev/null 2>&1 || true
-          bash tests/e2e.sh 2>&1 | tee e2e.log
-          cp e2e.log test-report/log.txt
-          cp rx.log test-report/emulator-screen.log || true
-          adb -s emulator-5554 logcat -d -s AndroidRuntime:E MediaCodec:E CCodec:E > test-report/logcat-screen.txt || true
-          adb -s emulator-5556 logcat -d -s AndroidRuntime:E MediaCodec:E CCodec:E > test-report/logcat-phone.txt || true
+      - name: Run full test on two emulators
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -camera-back none
+          script: bash tests/run.sh
 
       - name: Save report to repo
         if: always()
