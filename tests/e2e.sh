@@ -179,12 +179,13 @@ shot "$R" "40-car-iphone-instructions"
 has "$R" "Screen Mirroring" && ok "شاشة السيارة تعرض طريقة ربط الآيفون" || bad "تعليمات الآيفون مو ظاهرة"
 $R shell dumpsys activity services $CAR | grep -q "AirPlayService" && ok "خدمة استقبال الآيفون (AirPlay) شغالة بالخلفية" || bad "خدمة AirPlay ما اشتغلت"
 $R forward tcp:7000 tcp:7000
-curl -s -m 8 -A "AirPlay/600.8.41" http://127.0.0.1:7000/info -o $OUT/airplay-info.bin
+python3 tests/airplay_info.py $OUT/airplay-info.bin || true
 sz=$(stat -c %s $OUT/airplay-info.bin 2>/dev/null || echo 0)
 echo "airplay /info bytes: $sz"
 if [ "$sz" -gt 50 ]; then
-  ok "خادم AirPlay يجاوب مثل جهاز Apple TV (الآيفون راح يشوف الشاشة بقائمة Screen Mirroring)"
+  head -c 40 $OUT/airplay-info.bin | grep -aq "RTSP/1.0 200" && ok "خادم AirPlay يجاوب على طلب الآيفون الأول (RTSP 200 OK) مثل Apple TV" || bad "خادم AirPlay رد بخطأ"
   grep -aq "IBRA CARLINK" $OUT/airplay-info.bin && ok "اسم الشاشة اللي يطلع بالآيفون: IBRA CARLINK" || note "الاسم ما انقرى من الرد"
+  grep -aqE "screenDemo|displays|features" $OUT/airplay-info.bin && ok "الشاشة تعلن دعم النسخ المطابق للشاشة (Screen Mirroring)" || note "ما تأكدت من إعلان دعم النسخ المطابق"
 else
   bad "خادم AirPlay ما جاوب على المنفذ 7000"
 fi
