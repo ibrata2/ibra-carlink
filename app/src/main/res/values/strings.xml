@@ -45,4 +45,15 @@
     <string name="notif_channel">بث الشاشة</string>
     <string name="notif_text">شاشة التلفون تنعرض على شاشة السيارة</string>
     <string name="accessibility_desc">يسمح لـ IBRA CARLINK ينفّذ اللمسات وأزرار الرجوع والرئيسية اللي تضغطها على شاشة السيارة. ما يقرأ ولا يحفظ أي شي من محتوى شاشتك.</string>
+    <string name="up_check">البحث عن تحديث</string>
+    <string name="up_title">تحديث IBRA CARLINK</string>
+    <string name="up_checking">أدور على أحدث نسخة…</string>
+    <string name="up_latest">عندك أحدث نسخة ✓ (%1$s)</string>
+    <string name="up_found">نسخة جديدة متوفرة: %1$s\nنسختك الحالية: %2$s</string>
+    <string name="up_now">تحديث الآن</string>
+    <string name="up_later">لاحقاً</string>
+    <string name="up_auto">تحديث تلقائي (ينزّل النسخة الجديدة لوحده)</string>
+    <string name="up_downloading">تنزيل النسخة %1$s…</string>
+    <string name="up_failed">ما گدرت أوصل للتحديث، تأكد من الإنترنت وجرب مرة ثانية</string>
+    <string name="up_allow_install">حتى يكمل التحديث، اسمح لـ IBRA CARLINK بتثبيت التطبيقات من الإعدادات، وبعدها ارجع للتطبيق.</string>
 </resources>

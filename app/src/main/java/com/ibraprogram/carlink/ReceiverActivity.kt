@@ -64,6 +64,12 @@ class ReceiverActivity : Activity(), SurfaceHolder.Callback {
         startServer()
         registerNsd()
         refreshAddress()
+        Updater.autoCheck(this)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        Updater.resume(this)
     }
 
     // ---------------------------------------------------------------- UI
@@ -104,6 +110,8 @@ class ReceiverActivity : Activity(), SurfaceHolder.Callback {
 
         val btns = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER }
         btns.addView(Ui.button(this, getString(R.string.rx_change_mode), false) { MainActivity.chooseAgain(this) })
+        btns.addView(Ui.button(this, getString(R.string.up_check), false) { Updater.checkNow(this) },
+            LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { marginStart = Ui.dp(this@ReceiverActivity, 10) })
         btns.addView(Ui.button(this, getString(R.string.about), false) { Ui.showAbout(this) },
             LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { marginStart = Ui.dp(this@ReceiverActivity, 10) })
         panel.addView(btns, Ui.lp(this, 16))

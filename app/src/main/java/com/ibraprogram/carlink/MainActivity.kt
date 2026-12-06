@@ -64,12 +64,19 @@ class MainActivity : Activity() {
         }, Ui.lp(this, 12))
 
         root.addView(remember, Ui.lp(this, 16))
-        root.addView(Ui.button(this, getString(R.string.about), false) { Ui.showAbout(this) }, Ui.lp(this, 12))
+        root.addView(Ui.button(this, getString(R.string.up_check), false) { Updater.checkNow(this) }, Ui.lp(this, 12))
+        root.addView(Ui.button(this, getString(R.string.about), false) { Ui.showAbout(this) }, Ui.lp(this, 8))
 
         setContentView(ScrollView(this).apply {
             isFillViewport = true
             addView(root)
         })
+        Updater.autoCheck(this)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        Updater.resume(this)
     }
 
     companion object {

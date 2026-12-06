@@ -42,4 +42,15 @@
     <string name="notif_channel">Screen casting</string>
     <string name="notif_text">Your phone screen is showing on the car screen</string>
     <string name="accessibility_desc">Lets IBRA CARLINK perform the touches and Back/Home buttons you press on the car screen. It does not read or store anything on your screen.</string>
+    <string name="up_check">Check for updates</string>
+    <string name="up_title">IBRA CARLINK update</string>
+    <string name="up_checking">Looking for the latest version…</string>
+    <string name="up_latest">You have the latest version ✓ (%1$s)</string>
+    <string name="up_found">New version available: %1$s\nYour version: %2$s</string>
+    <string name="up_now">Update now</string>
+    <string name="up_later">Later</string>
+    <string name="up_auto">Automatic updates (download new versions by itself)</string>
+    <string name="up_downloading">Downloading version %1$s…</string>
+    <string name="up_failed">Could not reach the update, check your internet and try again</string>
+    <string name="up_allow_install">To finish the update, allow IBRA CARLINK to install apps in settings, then come back to the app.</string>
 </resources>

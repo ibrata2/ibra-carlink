@@ -81,6 +81,14 @@ object Ui {
             addView(button(a, a.getString(R.string.open_site)) { open(a, "https://ibraprogram.netlify.app/") }, lp(a, 16))
             addView(button(a, a.getString(R.string.open_telegram), false) { open(a, "https://t.me/ibraprogram") }, lp(a, 8))
             addView(button(a, a.getString(R.string.open_tiktok), false) { open(a, "https://www.tiktok.com/@ibraprogram") }, lp(a, 8))
+            addView(button(a, a.getString(R.string.up_check)) { Updater.checkNow(a) }, lp(a, 16))
+            addView(android.widget.CheckBox(a).apply {
+                text = a.getString(R.string.up_auto)
+                setTextColor(MUTED)
+                buttonTintList = android.content.res.ColorStateList.valueOf(RED)
+                isChecked = Updater.autoEnabled(a)
+                setOnCheckedChangeListener { _, on -> Updater.setAuto(a, on) }
+            }, lp(a, 6))
         }
         AlertDialog.Builder(a, android.R.style.Theme_Material_Dialog_Alert)
             .setTitle(R.string.about_title)

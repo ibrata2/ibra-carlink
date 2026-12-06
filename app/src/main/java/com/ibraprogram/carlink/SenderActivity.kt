@@ -49,6 +49,7 @@ class SenderActivity : Activity() {
         if (Build.VERSION.SDK_INT >= 33) {
             try { requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 5) } catch (_: Exception) {}
         }
+        Updater.autoCheck(this)
     }
 
     private fun buildUi() {
@@ -111,6 +112,8 @@ class SenderActivity : Activity() {
 
         val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER }
         row.addView(Ui.button(this, getString(R.string.rx_change_mode), false) { MainActivity.chooseAgain(this) })
+        row.addView(Ui.button(this, getString(R.string.up_check), false) { Updater.checkNow(this) },
+            LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { marginStart = Ui.dp(this@SenderActivity, 10) })
         row.addView(Ui.button(this, getString(R.string.about), false) { Ui.showAbout(this) },
             LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { marginStart = Ui.dp(this@SenderActivity, 10) })
         root.addView(row, Ui.lp(this, 16))
@@ -120,6 +123,7 @@ class SenderActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
+        Updater.resume(this)
         CastService.listener = { refreshStatus() }
         refreshStatus()
         startDiscovery()
