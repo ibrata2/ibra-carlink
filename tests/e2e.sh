@@ -67,7 +67,7 @@ wide() { # receiver video is wider than tall
 }
 
 touch_test() { # tap "Network & internet" on the phone by touching the car/TV screen
-  $T shell am start -a android.settings.SETTINGS >/dev/null; sleep 4
+  $T shell am start -S -a android.settings.SETTINGS >/dev/null; sleep 5
   dump "$T" tx; local p; p=$(python3 tests/ui.py find /tmp/tx.xml "Network")
   local sz; sz=$($T shell wm size | tail -1 | grep -oE '[0-9]+x[0-9]+'); local tw=${sz%x*} th=${sz#*x}
   if [ -n "$p" ]; then
