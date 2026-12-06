@@ -1,80 +1,80 @@
-12-06 13:48:12.312  6557  6693 W IBRA-CARLINK: receiver session ended: java.net.SocketException: Socket closed
-12-06 13:48:15.724   493  1754 I ActivityManager: Force stopping com.ibraprogram.carlink.tv appid=10168 user=0: from pid 6833
-12-06 13:48:15.724   493  1754 I ActivityManager: Killing 6557:com.ibraprogram.carlink.tv/u0a168 (adj 0): stop com.ibraprogram.carlink.tv due to from pid 6833
-12-06 13:48:15.725   493  1754 W ActivityTaskManager: Force removing ActivityRecord{92756f0 u0 com.ibraprogram.carlink.tv/com.ibraprogram.carlink.ReceiverActivity t10 f}}: app died, no saved state
-12-06 13:48:15.750   493   649 D NsdService: mdnssd [stop-register, 5]
-12-06 13:48:15.751   284   314 W netd    : dnssd_clientstub DNSServiceProcessResult called with NULL DNSServiceRef
-12-06 13:48:15.751   493   649 D NsdService: mdnssd [stop-register, 6]
-12-06 13:48:15.752   493   649 D NsdService: mdnssd [stop-register, 7]
-12-06 13:48:15.752   493   649 D NsdService: mdnssd [stop-service]
-12-06 13:48:15.751   284   314 I chatty  : uid=0(root) MDnsSdMonitor identical 1 line
-12-06 13:48:15.752   284   314 W netd    : dnssd_clientstub DNSServiceProcessResult called with NULL DNSServiceRef
-12-06 13:48:18.193   493   621 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.ibraprogram.carlink/.MainActivity} from uid 2000
-12-06 13:48:18.230   493   535 I ActivityManager: Start proc 6882:com.ibraprogram.carlink/u0a167 for pre-top-activity {com.ibraprogram.carlink/com.ibraprogram.carlink.MainActivity}
-12-06 13:48:18.272   493  1724 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{dd824ec u0 Splash Screen com.ibraprogram.carlink}, surfaceController Surface(name=Splash Screen com.ibraprogram.carlink)/@0xba9f97
-12-06 13:48:18.288  6882  6882 I program.carlin: The ClassLoaderContext is a special shared library.
-12-06 13:48:18.325   493  1755 I ActivityTaskManager: START u0 {flg=0x10000 cmp=com.ibraprogram.carlink/.ReceiverActivity} from uid 10167
-12-06 13:48:18.409   493   649 D NsdService: mdnssd [start-service]
-12-06 13:48:18.779   493   649 D NsdService: registerService: 8 name: IBRA CARLINK - sdk_gphone_x86_64, type: _ibracarlink._tcp., host: null, port: 8787, txtRecord: 
-12-06 13:48:18.779   493   649 D NsdService: mdnssd [register, 8, IBRA CARLINK - sdk_gphone_x86_64, _ibracarlink._tcp., 8787, ]
-12-06 13:48:18.839  6882  6882 I AirPlayNative: AirPlay server started on port 7000
-12-06 13:48:18.840   493   649 D NsdService: registerService: 9 name: 1AD6AEADC310@IBRA CARLINK, type: _raop._tcp, host: null, port: 7000, txtRecord: 	txtvers=1am=AppleTV3,2ch=2cn=0,2,3da=trueet=0,3,5ft=0x5A7FFEF7,0x0md=0,1,2Cpk=4a958047e7b39edb0bf1f2ccabf5ff8695b0d518a222b54a398c67f4646f50c5pw=falsesf=0x4sr=44100ss=16sv=falsetp=UDPvn=65537	vs=220.68vv=2rhd=5.6.0.0
-12-06 13:48:18.840   493   649 D NsdService: mdnssd [register, 9, 1AD6AEADC310@IBRA CARLINK, _raop._tcp, 7000, CXR4dHZlcnM9MQ1hbT1BcHBsZVRWMywyBGNoPTIIY249MCwyLDMHZGE9dHJ1ZQhldD0wLDMsNRFmdD0weDVBN0ZGRUY3LDB4MAhtZD0wLDEsMkNwaz00YTk1ODA0N2U3YjM5ZWRiMGJmMWYyY2NhYmY1ZmY4Njk1YjBkNTE4YTIyMmI1NGEzOThjNjdmNDY0NmY1MGM1CHB3PWZhbHNlBnNmPTB4NAhzcj00NDEwMAVzcz0xNghzdj1mYWxzZQZ0cD1VRFAIdm49NjU1MzcJdnM9MjIwLjY4BHZ2PTILcmhkPTUuNi4wLjA=]
-12-06 13:48:18.840   493   649 D NsdService: registerService: 10 name: IBRA CARLINK, type: _airplay._tcp, host: null, port: 7000, txtRecord: srcvers=220.68features=0x5A7FFEF7,0x0'pi=2e388006-13ba-4041-9a67-25dd4a43d536Cpk=4a958047e7b39edb0bf1f2ccabf5ff8695b0d518a222b54a398c67f4646f50c5pw=falsevv=2	flags=0x4model=AppleTV3,2deviceid=1a:d6:ae:ad:c3:10
-12-06 13:48:18.840   493   649 D NsdService: mdnssd [register, 10, IBRA CARLINK, _airplay._tcp, 7000, DnNyY3ZlcnM9MjIwLjY4F2ZlYXR1cmVzPTB4NUE3RkZFRjcsMHgwJ3BpPTJlMzg4MDA2LTEzYmEtNDA0MS05YTY3LTI1ZGQ0YTQzZDUzNkNwaz00YTk1ODA0N2U3YjM5ZWRiMGJmMWYyY2NhYmY1ZmY4Njk1YjBkNTE4YTIyMmI1NGEzOThjNjdmNDY0NmY1MGM1CHB3PWZhbHNlBHZ2PTIJZmxhZ3M9MHg0EG1vZGVsPUFwcGxlVFYzLDIaZGV2aWNlaWQ9MWE6ZDY6YWU6YWQ6YzM6MTA=]
-12-06 13:48:18.841  6882  6882 I AirPlayService: Server started on port 7000
-12-06 13:48:18.858   493   528 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{f308e20 u0 com.ibraprogram.carlink/com.ibraprogram.carlink.ReceiverActivity}, surfaceController Surface(name=com.ibraprogram.carlink/com.ibraprogram.carlink.ReceiverActivity)/@0xf13bf50
-12-06 13:48:19.000   493   493 D NotificationService: 0|com.ibraprogram.carlink|1|null|10167: granting content://settings/system/notification_sound
-12-06 13:48:19.000   493   493 D NotificationService: 0|com.ibraprogram.carlink|1|null|10167: granting content://settings/system/notification_sound
-12-06 13:48:19.008   710   710 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|com.ibraprogram.carlink|1|null|10167
-12-06 13:48:19.008   710   710 D InterruptionStateProvider: No heads up: unimportant notification: 0|com.ibraprogram.carlink|1|null|10167
-12-06 13:48:19.122   710   710 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|com.ibraprogram.carlink|1|null|10167
-12-06 13:48:19.123   710   710 D InterruptionStateProvider: No heads up: unimportant notification: 0|com.ibraprogram.carlink|1|null|10167
-12-06 13:48:19.471   493   649 D NsdService: Native daemon message SERVICE_REGISTERED: 606 10 "IBRA CARLINK"
-12-06 13:48:19.471   493   649 D NsdService: Native daemon message SERVICE_REGISTERED: 606 9 "1AD6AEADC310@IBRA CARLINK"
-12-06 13:48:19.471   493   649 D NsdService: Native daemon message SERVICE_REGISTERED: 606 8 "IBRA CARLINK - sdk_gphone_x86_64"
-12-06 13:48:19.472  6882  6914 I NsdServiceManager: _airplay._tcp registered: IBRA CARLINK
-12-06 13:48:19.472  6882  6914 I NsdServiceManager: _raop._tcp registered: 1AD6AEADC310@IBRA CARLINK
-12-06 13:48:19.499   493   533 D ArtManagerInternalImpl: /data/misc/iorapd/com.ibraprogram.carlink/8/com.ibraprogram.carlink.ReceiverActivity/compiled_traces/compiled_trace.pb doesn't exist
-12-06 13:48:19.499   493   533 I ActivityTaskManager: Displayed com.ibraprogram.carlink/.ReceiverActivity: +1s296ms
-12-06 13:48:19.501   493  3876 I WindowManager: Screen frozen for +1s265ms due to Window{f308e20 u0 com.ibraprogram.carlink/com.ibraprogram.carlink.ReceiverActivity}
-12-06 13:48:23.803  6882  6928 D ProfileInstaller: Skipping profile installation for com.ibraprogram.carlink
-12-06 13:48:25.879  6938  6938 I .android.gms.u: The ClassLoaderContext is a special shared library.
-12-06 13:48:25.881  6938  6938 I .android.gms.u: The ClassLoaderContext is a special shared library.
-12-06 13:48:25.881  6938  6938 D nativeloader: classloader namespace configured for unbundled product apk. library_path=/product/priv-app/PrebuiltGmsCore/lib/x86_64:/product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64:/product/lib64:/system/product/lib64
-12-06 13:48:25.989  6955  6955 I .apps.messagin: The ClassLoaderContext is a special shared library.
-12-06 13:48:25.990  6955  6955 I .apps.messagin: The ClassLoaderContext is a special shared library.
-12-06 13:48:25.991  6955  6955 D nativeloader: classloader namespace configured for unbundled product apk. library_path=/product/app/PrebuiltBugle/lib/x86:/product/app/PrebuiltBugle/PrebuiltBugle.apk!/lib/x86:/product/lib:/system/product/lib
-12-06 13:48:26.027  6955  6955 I MultiDex: VM has multidex support, MultiDex support library is disabled.
-12-06 13:48:26.027  6955  6955 I MultiDex: VM has multidex support, MultiDex support library is disabled.
-12-06 13:48:26.107  6955  7015 W LibraryVersion: Failed to get app version for libraryName: firebase-iid
-12-06 13:48:26.144  1938  2218 W CorpusConfigHelper: 	at com.google.android.libraries.gsa.l.a.l.call(Unknown Source:2)
-12-06 13:48:26.167  6955  7024 I CarrierServices: [105] wdp.b: Reinitialize CSLib Flags: com.google.android.ims.library
-12-06 13:48:26.235  1938  2210 W CorpusConfigHelper: 	at com.google.android.libraries.gsa.l.a.l.call(Unknown Source:2)
-12-06 13:48:26.266  6955  7024 I BugleRcsEngine: [105] vwt.a: Initializing Carrier Services Library.
-12-06 13:48:26.266  6955  7024 I BugleRcsEngine: [105] wdp.b: Reinitialize CSLib Flags: com.google.android.ims.library
-12-06 13:48:26.274  6955  7026 I BuglePhenotype: onReceive for cslib package [CONTEXT package_name="com.google.android.ims.library" ]
-12-06 13:48:26.277  6955  6955 W ConfigurationUpdatedRec: Received update for unknown package com.google.android.ims.library
-12-06 13:48:26.343  6955  7027 I BugleRcsEngine: [108] wdp.b: Reinitialize CSLib Flags: com.google.android.ims.library
-12-06 13:48:26.499  6955  6955 I BugleRcsEngine: [2] wdp.b: Reinitialize CSLib Flags: com.google.android.ims.library
-12-06 13:48:26.518  6955  7028 I BuglePhenotype: Notify about updates in current package [CONTEXT current_package_name="com.google.android.ims.library" ]
-12-06 13:48:26.519  2828  7066 I CarrierServices: [102] czm.b: Reinitialize CSLib Flags: com.google.android.ims.library
-12-06 13:48:26.657  1938  2210 W CorpusConfigHelper: 	at com.google.android.libraries.gsa.l.a.l.call(Unknown Source:2)
-12-06 13:48:29.680  7080  7080 I app_process: The ClassLoaderContext is a special shared library.
-12-06 13:48:29.681  7080  7080 I app_process: The ClassLoaderContext is a special shared library.
-12-06 13:48:31.208  6882  6917 I AirPlayService: Sender connected (1)
-12-06 13:48:31.208   493  1755 I ActivityTaskManager: START u0 {flg=0x10020000 cmp=com.ibraprogram.carlink/io.github.jqssun.airplay.MainActivity} from uid 10167
-12-06 13:48:31.214  6882  6917 E AirPlayNative: airplay_video playlist  not found
-12-06 13:48:31.512  6955  7026 I cr_CronetLibraryLoader: Cronet version: 81.0.4044.96, arch: i686
-12-06 13:48:31.551   493   533 I ActivityTaskManager: Displayed com.ibraprogram.carlink/io.github.jqssun.airplay.MainActivity: +341ms
-12-06 13:48:31.554  6955  7024 D MddListenableWorkerFactory: createWorker for class: com.google.android.libraries.mdi.download.workmanager.workers.PeriodicWorker
-12-06 13:48:31.558  6955  7024 D MddListenableWorkerFactory: createWorker for class: com.google.android.libraries.mdi.download.workmanager.workers.PeriodicWorker
-12-06 13:48:31.565  6955  7024 D MddListenableWorkerFactory: createWorker for class: com.google.android.libraries.mdi.download.workmanager.workers.PeriodicWorker
-12-06 13:48:31.790  6955  7027 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=8e934f14-3b62-44e6-a061-01e397535afe, tags={ MDD.MAINTENANCE.PERIODIC.GCM.TASK, com.google.android.libraries.mdi.download.workmanager.workers.PeriodicWorker } ]
-12-06 13:48:34.299  6955  7136 I .apps.messagin: The ClassLoaderContext is a special shared library.
-12-06 13:48:34.310  6955  7136 I .apps.messagin: The ClassLoaderContext is a special shared library.
-12-06 13:48:34.313  6955  7136 D nativeloader: classloader namespace configured for unbundled product apk. library_path=/product/priv-app/PrebuiltGmsCore/lib/x86:/product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86:/product/lib:/system/product/lib
-12-06 13:48:39.211  6882  6917 I AirPlayService: Sender disconnected (0)
-12-06 13:48:39.211  6882  6917 I AirPlayNative: video_flush
-12-06 13:48:39.414   710   710 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|com.ibraprogram.carlink|1|null|10167
-12-06 13:48:39.414   710   710 D InterruptionStateProvider: No heads up: unimportant notification: 0|com.ibraprogram.carlink|1|null|10167
+12-06 14:04:59.644  6681  6681 I app_process: The ClassLoaderContext is a special shared library.
+12-06 14:04:59.644  6681  6681 I app_process: The ClassLoaderContext is a special shared library.
+12-06 14:05:00.661  6681  6681 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@b0ac; boundsInParent: Rect(0, 0 - 513, 123); boundsInScreen: Rect(511, 662 - 1024, 640); packageName: com.ibraprogram.carlink.tv; className: android.widget.TextView; text: اربط الآيفون على نفس الشبكة، افتح مركز التحكم ← النسخ المطابق للشاشة (Screen Mirroring) ← اختار IBRA CARLINK.; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-06 14:05:01.272  6520  6592 I cr_CronetLibraryLoader: Cronet version: 81.0.4044.96, arch: i686
+12-06 14:05:01.286  6520  6594 D MddListenableWorkerFactory: createWorker for class: com.google.android.libraries.mdi.download.workmanager.workers.PeriodicWorker
+12-06 14:05:01.288  6520  6594 D MddListenableWorkerFactory: createWorker for class: com.google.android.libraries.mdi.download.workmanager.workers.PeriodicWorker
+12-06 14:05:01.293  6520  6594 D MddListenableWorkerFactory: createWorker for class: com.google.android.libraries.mdi.download.workmanager.workers.PeriodicWorker
+12-06 14:05:01.400  6520  6594 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=c5b66dfb-6b05-4327-a981-9f6169e10a19, tags={ MDD.MAINTENANCE.PERIODIC.GCM.TASK, com.google.android.libraries.mdi.download.workmanager.workers.PeriodicWorker } ]
+12-06 14:05:04.104  6520  6729 I .apps.messagin: The ClassLoaderContext is a special shared library.
+12-06 14:05:04.112  6520  6729 I .apps.messagin: The ClassLoaderContext is a special shared library.
+12-06 14:05:04.112  6520  6729 D nativeloader: classloader namespace configured for unbundled product apk. library_path=/product/priv-app/PrebuiltGmsCore/lib/x86:/product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86:/product/lib:/system/product/lib
+12-06 14:05:13.770  6417  6746 W IBRA-CARLINK: decoder OMX.android.goldfish.h264.decoder lowLatency=true failed: android.media.MediaCodec$CodecException: Error 0xfffffc0e
+12-06 14:05:13.832  6417  6746 I IBRA-CARLINK: decoder OMX.android.goldfish.h264.decoder 288x640 lowLatency=false
+12-06 14:05:21.422  6520  6592 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=79ca628f-ed7f-4eef-9f66-3311a8a1385e, tags={ MDD.CELLULAR.CHARGING.PERIODIC.TASK, com.google.android.libraries.mdi.download.workmanager.workers.PeriodicWorker } ]
+12-06 14:05:24.458  6520  6595 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=e610c241-a142-4c6c-92ee-fa8e90dafbf2, tags={ MDD.WIFI.CHARGING.PERIODIC.TASK, com.google.android.libraries.mdi.download.workmanager.workers.PeriodicWorker } ]
+12-06 14:05:30.268  6773  6773 I app_process: The ClassLoaderContext is a special shared library.
+12-06 14:05:30.268  6773  6773 I app_process: The ClassLoaderContext is a special shared library.
+12-06 14:05:36.017  6796  6796 I app_process: The ClassLoaderContext is a special shared library.
+12-06 14:05:36.017  6796  6796 I app_process: The ClassLoaderContext is a special shared library.
+12-06 14:05:38.194  6417  6746 W IBRA-CARLINK: decoder OMX.android.goldfish.h264.decoder lowLatency=true failed: android.media.MediaCodec$CodecException: Error 0xfffffc0e
+12-06 14:05:38.287  6417  6746 I IBRA-CARLINK: decoder OMX.android.goldfish.h264.decoder 1072x496 lowLatency=false
+12-06 14:05:47.068  6830  6830 I app_process: The ClassLoaderContext is a special shared library.
+12-06 14:05:47.069  6830  6830 I app_process: The ClassLoaderContext is a special shared library.
+12-06 14:05:49.700  6417  6746 W IBRA-CARLINK: decoder OMX.android.goldfish.h264.decoder lowLatency=true failed: android.media.MediaCodec$CodecException: Error 0xfffffc0e
+12-06 14:05:49.833  6417  6746 I IBRA-CARLINK: decoder OMX.android.goldfish.h264.decoder 288x640 lowLatency=false
+12-06 14:05:51.675  6857  6857 I app_process: The ClassLoaderContext is a special shared library.
+12-06 14:05:51.676  6857  6857 I app_process: The ClassLoaderContext is a special shared library.
+12-06 14:05:53.269  6873  6873 I app_process: The ClassLoaderContext is a special shared library.
+12-06 14:05:53.288  6417  6746 W IBRA-CARLINK: receiver session ended: java.net.SocketException: Socket closed
+12-06 14:05:56.714   503   533 I ActivityManager: Force stopping com.ibraprogram.carlink.tv appid=10168 user=0: from pid 6891
+12-06 14:05:56.715   503   533 I ActivityManager: Killing 6417:com.ibraprogram.carlink.tv/u0a168 (adj 0): stop com.ibraprogram.carlink.tv due to from pid 6891
+12-06 14:05:56.716   503   533 W ActivityTaskManager: Force removing ActivityRecord{7026ac9 u0 com.ibraprogram.carlink.tv/com.ibraprogram.carlink.ReceiverActivity t10 f}}: app died, no saved state
+12-06 14:05:56.730   503   661 D NsdService: mdnssd [stop-register, 6]
+12-06 14:05:56.730   286   314 W netd    : dnssd_clientstub DNSServiceProcessResult called with NULL DNSServiceRef
+12-06 14:05:56.732   503   661 D NsdService: mdnssd [stop-register, 7]
+12-06 14:05:56.732   286   314 W netd    : dnssd_clientstub DNSServiceProcessResult called with NULL DNSServiceRef
+12-06 14:05:56.733   503   661 D NsdService: mdnssd [stop-register, 5]
+12-06 14:05:56.733   503   661 D NsdService: mdnssd [stop-service]
+12-06 14:05:56.733   286   314 W netd    : dnssd_clientstub DNSServiceProcessResult called with NULL DNSServiceRef
+12-06 14:05:59.068   503  3681 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.ibraprogram.carlink/.MainActivity} from uid 2000
+12-06 14:05:59.107   503   546 I ActivityManager: Start proc 6934:com.ibraprogram.carlink/u0a167 for pre-top-activity {com.ibraprogram.carlink/com.ibraprogram.carlink.MainActivity}
+12-06 14:05:59.167   503   533 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{6ebce48 u0 Splash Screen com.ibraprogram.carlink}, surfaceController Surface(name=Splash Screen com.ibraprogram.carlink)/@0x211c263
+12-06 14:05:59.177  6934  6934 I program.carlin: The ClassLoaderContext is a special shared library.
+12-06 14:05:59.224   503  1160 I ActivityTaskManager: START u0 {flg=0x10000 cmp=com.ibraprogram.carlink/.ReceiverActivity} from uid 10167
+12-06 14:05:59.274   503   661 D NsdService: mdnssd [start-service]
+12-06 14:05:59.510   503   661 D NsdService: registerService: 8 name: IBRA CARLINK - sdk_gphone_x86_64, type: _ibracarlink._tcp., host: null, port: 8787, txtRecord: 
+12-06 14:05:59.510   503   661 D NsdService: mdnssd [register, 8, IBRA CARLINK - sdk_gphone_x86_64, _ibracarlink._tcp., 8787, ]
+12-06 14:05:59.642  6934  6934 I AirPlayNative: AirPlay server started on port 7000
+12-06 14:05:59.645  6934  6934 I AirPlayService: Server started on port 7000
+12-06 14:05:59.646   503   661 D NsdService: registerService: 9 name: 7A8D347751A6@IBRA CARLINK, type: _raop._tcp, host: null, port: 7000, txtRecord: 	txtvers=1am=AppleTV3,2ch=2cn=0,2,3da=trueet=0,3,5ft=0x5A7FFEF7,0x0md=0,1,2Cpk=184753b9071a6cb5e5b921ea8e48b645aa73c3aa207bea39e32ddabd135bcf82pw=falsesf=0x4sr=44100ss=16sv=falsetp=UDPvn=65537	vs=220.68vv=2rhd=5.6.0.0
+12-06 14:05:59.646   503   661 D NsdService: mdnssd [register, 9, 7A8D347751A6@IBRA CARLINK, _raop._tcp, 7000, CXR4dHZlcnM9MQ1hbT1BcHBsZVRWMywyBGNoPTIIY249MCwyLDMHZGE9dHJ1ZQhldD0wLDMsNRFmdD0weDVBN0ZGRUY3LDB4MAhtZD0wLDEsMkNwaz0xODQ3NTNiOTA3MWE2Y2I1ZTViOTIxZWE4ZTQ4YjY0NWFhNzNjM2FhMjA3YmVhMzllMzJkZGFiZDEzNWJjZjgyCHB3PWZhbHNlBnNmPTB4NAhzcj00NDEwMAVzcz0xNghzdj1mYWxzZQZ0cD1VRFAIdm49NjU1MzcJdnM9MjIwLjY4BHZ2PTILcmhkPTUuNi4wLjA=]
+12-06 14:05:59.647   503   661 D NsdService: registerService: 10 name: IBRA CARLINK, type: _airplay._tcp, host: null, port: 7000, txtRecord: srcvers=220.68features=0x5A7FFEF7,0x0'pi=2e388006-13ba-4041-9a67-25dd4a43d536Cpk=184753b9071a6cb5e5b921ea8e48b645aa73c3aa207bea39e32ddabd135bcf82pw=falsevv=2	flags=0x4model=AppleTV3,2deviceid=7a:8d:34:77:51:a6
+12-06 14:05:59.647   503   661 D NsdService: mdnssd [register, 10, IBRA CARLINK, _airplay._tcp, 7000, DnNyY3ZlcnM9MjIwLjY4F2ZlYXR1cmVzPTB4NUE3RkZFRjcsMHgwJ3BpPTJlMzg4MDA2LTEzYmEtNDA0MS05YTY3LTI1ZGQ0YTQzZDUzNkNwaz0xODQ3NTNiOTA3MWE2Y2I1ZTViOTIxZWE4ZTQ4YjY0NWFhNzNjM2FhMjA3YmVhMzllMzJkZGFiZDEzNWJjZjgyCHB3PWZhbHNlBHZ2PTIJZmxhZ3M9MHg0EG1vZGVsPUFwcGxlVFYzLDIaZGV2aWNlaWQ9N2E6OGQ6MzQ6Nzc6NTE6YTY=]
+12-06 14:05:59.661   503   539 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{c77af32 u0 com.ibraprogram.carlink/com.ibraprogram.carlink.ReceiverActivity}, surfaceController Surface(name=com.ibraprogram.carlink/com.ibraprogram.carlink.ReceiverActivity)/@0x71648e2
+12-06 14:05:59.784   503   503 D NotificationService: 0|com.ibraprogram.carlink|1|null|10167: granting content://settings/system/notification_sound
+12-06 14:05:59.784   503   503 D NotificationService: 0|com.ibraprogram.carlink|1|null|10167: granting content://settings/system/notification_sound
+12-06 14:05:59.790   714   714 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|com.ibraprogram.carlink|1|null|10167
+12-06 14:05:59.790   714   714 D InterruptionStateProvider: No heads up: unimportant notification: 0|com.ibraprogram.carlink|1|null|10167
+12-06 14:05:59.868   714   714 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|com.ibraprogram.carlink|1|null|10167
+12-06 14:05:59.868   714   714 D InterruptionStateProvider: No heads up: unimportant notification: 0|com.ibraprogram.carlink|1|null|10167
+12-06 14:06:00.308   503   661 D NsdService: Native daemon message SERVICE_REGISTERED: 606 10 "IBRA CARLINK"
+12-06 14:06:00.308   503   661 D NsdService: Native daemon message SERVICE_REGISTERED: 606 9 "7A8D347751A6@IBRA CARLINK"
+12-06 14:06:00.308   503   661 D NsdService: Native daemon message SERVICE_REGISTERED: 606 8 "IBRA CARLINK - sdk_gphone_x86_64"
+12-06 14:06:00.309  6934  6965 I NsdServiceManager: _airplay._tcp registered: IBRA CARLINK
+12-06 14:06:00.309  6934  6965 I NsdServiceManager: _raop._tcp registered: 7A8D347751A6@IBRA CARLINK
+12-06 14:06:00.346   503   544 D ArtManagerInternalImpl: /data/misc/iorapd/com.ibraprogram.carlink/8/com.ibraprogram.carlink.ReceiverActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-06 14:06:00.347   503   544 I ActivityTaskManager: Displayed com.ibraprogram.carlink/.ReceiverActivity: +1s269ms
+12-06 14:06:00.355   503   540 I WindowManager: Screen frozen for +1s240ms due to Window{c77af32 u0 com.ibraprogram.carlink/com.ibraprogram.carlink.ReceiverActivity}
+12-06 14:06:04.076   433  6930 I iorapd  : Perfetto TraceBuffer saved to file: /data/misc/iorapd/com.ibraprogram.carlink/8/com.ibraprogram.carlink.MainActivity/raw_traces/1796565964075801245.perfetto_trace.pb
+12-06 14:06:04.756  6934  6976 D ProfileInstaller: Skipping profile installation for com.ibraprogram.carlink
+12-06 14:06:10.524  6987  6987 I app_process: The ClassLoaderContext is a special shared library.
+12-06 14:06:10.525  6987  6987 I app_process: The ClassLoaderContext is a special shared library.
+12-06 14:06:13.047  6934  6968 I AirPlayService: Sender connected (1)
+12-06 14:06:13.048   503  1156 I ActivityTaskManager: START u0 {flg=0x10020000 cmp=com.ibraprogram.carlink/io.github.jqssun.airplay.MainActivity} from uid 10167
+12-06 14:06:13.049  6934  6968 D AirPlayService: sender volume query -> -20.0dB
+12-06 14:06:13.055  6934  6968 I AirPlayService: Sender disconnected (0)
+12-06 14:06:13.055  6934  6968 I AirPlayNative: video_flush
+12-06 14:06:13.258   714   714 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|com.ibraprogram.carlink|1|null|10167
+12-06 14:06:13.259   714   714 D InterruptionStateProvider: No heads up: unimportant notification: 0|com.ibraprogram.carlink|1|null|10167
+12-06 14:06:13.436   503   544 I ActivityTaskManager: Displayed com.ibraprogram.carlink/io.github.jqssun.airplay.MainActivity: +387ms

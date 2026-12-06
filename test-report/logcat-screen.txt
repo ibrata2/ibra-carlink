@@ -1,29 +1,29 @@
 --------- beginning of kernel
 --------- beginning of main
 --------- beginning of system
-12-06 13:45:04.081  5932  6022 E MediaCodec: Codec reported err 0xfffffc0e, actionCode 0, while in state 3
-12-06 13:45:04.081  5932  6021 E MediaCodec: configure failed with err 0xfffffc0e, resetting...
-12-06 13:45:04.085  5932  6021 W IBRA-CARLINK: decoder OMX.android.goldfish.h264.decoder lowLatency=true failed: android.media.MediaCodec$CodecException: Error 0xfffffc0e
-12-06 13:45:04.163  5932  6021 I IBRA-CARLINK: decoder OMX.android.goldfish.h264.decoder 288x640 lowLatency=false
-12-06 13:46:35.273  5932  6404 E MediaCodec: Codec reported err 0xfffffc0e, actionCode 0, while in state 3
-12-06 13:46:35.274  5932  6021 E MediaCodec: configure failed with err 0xfffffc0e, resetting...
-12-06 13:46:35.284  5932  6021 W IBRA-CARLINK: decoder OMX.android.goldfish.h264.decoder lowLatency=true failed: android.media.MediaCodec$CodecException: Error 0xfffffc0e
-12-06 13:46:35.412  5932  6021 I IBRA-CARLINK: decoder OMX.android.goldfish.h264.decoder 640x288 lowLatency=false
-12-06 13:46:43.837  5932  6437 E MediaCodec: Codec reported err 0xfffffc0e, actionCode 0, while in state 3
-12-06 13:46:43.840  5932  6021 E MediaCodec: configure failed with err 0xfffffc0e, resetting...
-12-06 13:46:43.863  5932  6021 W IBRA-CARLINK: decoder OMX.android.goldfish.h264.decoder lowLatency=true failed: android.media.MediaCodec$CodecException: Error 0xfffffc0e
-12-06 13:46:43.942  5932  6021 I IBRA-CARLINK: decoder OMX.android.goldfish.h264.decoder 288x640 lowLatency=false
-12-06 13:46:50.409  5932  6021 W IBRA-CARLINK: receiver session ended: java.net.SocketException: Socket closed
-12-06 13:47:33.600  6557  6694 E MediaCodec: Codec reported err 0xfffffc0e, actionCode 0, while in state 3
-12-06 13:47:33.600  6557  6693 E MediaCodec: configure failed with err 0xfffffc0e, resetting...
-12-06 13:47:33.603  6557  6693 W IBRA-CARLINK: decoder OMX.android.goldfish.h264.decoder lowLatency=true failed: android.media.MediaCodec$CodecException: Error 0xfffffc0e
-12-06 13:47:33.619  6557  6693 I IBRA-CARLINK: decoder OMX.android.goldfish.h264.decoder 288x640 lowLatency=false
-12-06 13:47:57.522  6557  6756 E MediaCodec: Codec reported err 0xfffffc0e, actionCode 0, while in state 3
-12-06 13:47:57.522  6557  6693 E MediaCodec: configure failed with err 0xfffffc0e, resetting...
-12-06 13:47:57.537  6557  6693 W IBRA-CARLINK: decoder OMX.android.goldfish.h264.decoder lowLatency=true failed: android.media.MediaCodec$CodecException: Error 0xfffffc0e
-12-06 13:47:57.634  6557  6693 I IBRA-CARLINK: decoder OMX.android.goldfish.h264.decoder 1072x496 lowLatency=false
-12-06 13:48:08.421  6557  6790 E MediaCodec: Codec reported err 0xfffffc0e, actionCode 0, while in state 3
-12-06 13:48:08.422  6557  6693 E MediaCodec: configure failed with err 0xfffffc0e, resetting...
-12-06 13:48:08.426  6557  6693 W IBRA-CARLINK: decoder OMX.android.goldfish.h264.decoder lowLatency=true failed: android.media.MediaCodec$CodecException: Error 0xfffffc0e
-12-06 13:48:08.491  6557  6693 I IBRA-CARLINK: decoder OMX.android.goldfish.h264.decoder 288x640 lowLatency=false
-12-06 13:48:12.312  6557  6693 W IBRA-CARLINK: receiver session ended: java.net.SocketException: Socket closed
+12-06 14:02:43.118  5834  5921 E MediaCodec: Codec reported err 0xfffffc0e, actionCode 0, while in state 3
+12-06 14:02:43.119  5834  5920 E MediaCodec: configure failed with err 0xfffffc0e, resetting...
+12-06 14:02:43.121  5834  5920 W IBRA-CARLINK: decoder OMX.android.goldfish.h264.decoder lowLatency=true failed: android.media.MediaCodec$CodecException: Error 0xfffffc0e
+12-06 14:02:43.211  5834  5920 I IBRA-CARLINK: decoder OMX.android.goldfish.h264.decoder 288x640 lowLatency=false
+12-06 14:04:15.260  5834  6265 E MediaCodec: Codec reported err 0xfffffc0e, actionCode 0, while in state 3
+12-06 14:04:15.261  5834  5920 E MediaCodec: configure failed with err 0xfffffc0e, resetting...
+12-06 14:04:15.298  5834  5920 W IBRA-CARLINK: decoder OMX.android.goldfish.h264.decoder lowLatency=true failed: android.media.MediaCodec$CodecException: Error 0xfffffc0e
+12-06 14:04:15.403  5834  5920 I IBRA-CARLINK: decoder OMX.android.goldfish.h264.decoder 640x288 lowLatency=false
+12-06 14:04:23.500  5834  6299 E MediaCodec: Codec reported err 0xfffffc0e, actionCode 0, while in state 3
+12-06 14:04:23.501  5834  5920 E MediaCodec: configure failed with err 0xfffffc0e, resetting...
+12-06 14:04:23.514  5834  5920 W IBRA-CARLINK: decoder OMX.android.goldfish.h264.decoder lowLatency=true failed: android.media.MediaCodec$CodecException: Error 0xfffffc0e
+12-06 14:04:23.627  5834  5920 I IBRA-CARLINK: decoder OMX.android.goldfish.h264.decoder 288x640 lowLatency=false
+12-06 14:04:30.501  5834  5920 W IBRA-CARLINK: receiver session ended: java.net.SocketException: Socket closed
+12-06 14:05:13.765  6417  6747 E MediaCodec: Codec reported err 0xfffffc0e, actionCode 0, while in state 3
+12-06 14:05:13.768  6417  6746 E MediaCodec: configure failed with err 0xfffffc0e, resetting...
+12-06 14:05:13.770  6417  6746 W IBRA-CARLINK: decoder OMX.android.goldfish.h264.decoder lowLatency=true failed: android.media.MediaCodec$CodecException: Error 0xfffffc0e
+12-06 14:05:13.832  6417  6746 I IBRA-CARLINK: decoder OMX.android.goldfish.h264.decoder 288x640 lowLatency=false
+12-06 14:05:38.183  6417  6812 E MediaCodec: Codec reported err 0xfffffc0e, actionCode 0, while in state 3
+12-06 14:05:38.183  6417  6746 E MediaCodec: configure failed with err 0xfffffc0e, resetting...
+12-06 14:05:38.194  6417  6746 W IBRA-CARLINK: decoder OMX.android.goldfish.h264.decoder lowLatency=true failed: android.media.MediaCodec$CodecException: Error 0xfffffc0e
+12-06 14:05:38.287  6417  6746 I IBRA-CARLINK: decoder OMX.android.goldfish.h264.decoder 1072x496 lowLatency=false
+12-06 14:05:49.688  6417  6846 E MediaCodec: Codec reported err 0xfffffc0e, actionCode 0, while in state 3
+12-06 14:05:49.691  6417  6746 E MediaCodec: configure failed with err 0xfffffc0e, resetting...
+12-06 14:05:49.700  6417  6746 W IBRA-CARLINK: decoder OMX.android.goldfish.h264.decoder lowLatency=true failed: android.media.MediaCodec$CodecException: Error 0xfffffc0e
+12-06 14:05:49.833  6417  6746 I IBRA-CARLINK: decoder OMX.android.goldfish.h264.decoder 288x640 lowLatency=false
+12-06 14:05:53.288  6417  6746 W IBRA-CARLINK: receiver session ended: java.net.SocketException: Socket closed
