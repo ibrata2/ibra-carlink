@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">IBRA CARLINK</string>
+    <string name="tagline">اعرض شاشة موبايلك على شاشة السيارة</string>
+    <string name="mode_car">هذي شاشة السيارة</string>
+    <string name="mode_car_desc">اختار هذا على شاشة السيارة حتى تستقبل شاشة الموبايل</string>
+    <string name="mode_phone">هذا تلفوني (أندرويد)</string>
+    <string name="mode_phone_desc">اختار هذا على التلفون حتى تبث شاشته للسيارة</string>
+    <string name="mode_iphone">عندي آيفون</string>
+    <string name="mode_iphone_desc">طريقة ربط الآيفون</string>
+    <string name="remember">افتح نفس الوضع تلقائياً بالمرة الجاية</string>
+    <string name="about">حول</string>
+    <string name="about_title">حول IBRA CARLINK</string>
+    <string name="about_body">برمجة وتطوير ابراهيم الخزرجي\n\nموقع التطبيقات:\nhttps://ibraprogram.netlify.app/\n\nتليكرام:\nhttps://t.me/ibraprogram\n\nتيك توك: ibraprogram\n\nالإصدار %1$s</string>
+    <string name="open_site">موقع التطبيقات</string>
+    <string name="open_telegram">تليكرام</string>
+    <string name="open_tiktok">تيك توك</string>
+    <string name="close">إغلاق</string>
+    <string name="iphone_title">ربط الآيفون</string>
+    <string name="iphone_body">الآيفون يرتبط عن طريق ميزة \"النسخ المطابق للشاشة\" (Screen Mirroring / AirPlay) الموجودة بالآيفون.\n\nدعم استقبال الآيفون على شاشة السيارة راح ينزل بالتحديث الجاي من IBRA CARLINK.\n\nحالياً: ربط تلفونات الأندرويد شغال كامل وبيه تحكم باللمس من شاشة السيارة.</string>
+
+    <string name="rx_waiting">بانتظار التلفون…</string>
+    <string name="rx_address">عنوان شاشة السيارة</string>
+    <string name="rx_no_network">شاشة السيارة مو مربوطة بأي شبكة واي فاي</string>
+    <string name="rx_steps">١. شغّل نقطة الاتصال (هوتسبوت) بالتلفون واربط شاشة السيارة عليها، أو اربط الاثنين على نفس الواي فاي.\n٢. افتح IBRA CARLINK بالتلفون واختار \"هذا تلفوني\".\n٣. اختار هذي الشاشة من القائمة أو اكتب العنوان اللي فوق.</string>
+    <string name="rx_connected">تم الاتصال بـ %1$s</string>
+    <string name="rx_disconnected">انقطع الاتصال</string>
+    <string name="rx_change_mode">تغيير الوضع</string>
+
+    <string name="tx_title">بث شاشة التلفون</string>
+    <string name="tx_found">الشاشات القريبة</string>
+    <string name="tx_searching">أدور على شاشات السيارة…</string>
+    <string name="tx_manual">أو اكتب عنوان شاشة السيارة</string>
+    <string name="tx_connect">اتصال</string>
+    <string name="tx_stop">إيقاف البث</string>
+    <string name="tx_casting">البث شغال على %1$s</string>
+    <string name="tx_idle">البث متوقف</string>
+    <string name="tx_control_on">التحكم من شاشة السيارة: مفعّل ✓</string>
+    <string name="tx_control_off">التحكم من شاشة السيارة: غير مفعّل — اضغط للتفعيل</string>
+    <string name="tx_control_help">حتى تتحكم بالتلفون من شاشة السيارة، فعّل IBRA CARLINK من إعدادات \"إمكانية الوصول\" (Accessibility) بالتلفون.</string>
+    <string name="tx_open_settings">فتح الإعدادات</string>
+    <string name="tx_bad_address">اكتب عنوان صحيح مثل 192.168.43.12</string>
+    <string name="tx_failed">ما گدرت أتصل بشاشة السيارة: %1$s</string>
+    <string name="tx_sound_hint">الصوت: اربط التلفون بلوتوث مع السيارة حتى يطلع الصوت من سماعات السيارة.</string>
+    <string name="notif_channel">بث الشاشة</string>
+    <string name="notif_text">شاشة التلفون تنعرض على شاشة السيارة</string>
+    <string name="accessibility_desc">يسمح لـ IBRA CARLINK ينفّذ اللمسات وأزرار الرجوع والرئيسية اللي تضغطها على شاشة السيارة. ما يقرأ ولا يحفظ أي شي من محتوى شاشتك.</string>
+</resources>

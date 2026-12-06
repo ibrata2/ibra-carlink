@@ -1,0 +1,52 @@
+name: Build IBRA CARLINK
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Build APK
+        run: gradle assembleRelease --no-daemon --stacktrace
+
+      - name: Rename APK
+        run: cp app/build/outputs/apk/release/app-release.apk IBRA-CARLINK.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: IBRA-CARLINK
+          path: IBRA-CARLINK.apk
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: IBRA CARLINK ${{ github.ref_name }}
+          files: IBRA-CARLINK.apk
+          body: |
+            IBRA CARLINK — اعرض شاشة موبايلك على شاشة السيارة.
+
+            نفس الـAPK ينزّل على شاشة السيارة (أندرويد) وعلى التلفون (أندرويد):
+            - على شاشة السيارة اختار: هذي شاشة السيارة
+            - على التلفون اختار: هذا تلفوني
+            - تحكم باللمس وأزرار رجوع/رئيسية من شاشة السيارة
+
+            برمجة وتطوير ابراهيم الخزرجي — https://ibraprogram.netlify.app/

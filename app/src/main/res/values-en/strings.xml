@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tagline">Show your phone screen on your car screen</string>
+    <string name="mode_car">This is the car screen</string>
+    <string name="mode_car_desc">Choose this on the car head unit to receive the phone screen</string>
+    <string name="mode_phone">This is my phone (Android)</string>
+    <string name="mode_phone_desc">Choose this on the phone to cast its screen to the car</string>
+    <string name="mode_iphone">I have an iPhone</string>
+    <string name="mode_iphone_desc">How to connect an iPhone</string>
+    <string name="remember">Open the same mode automatically next time</string>
+    <string name="about">About</string>
+    <string name="about_title">About IBRA CARLINK</string>
+    <string name="about_body">Developed by Ibrahim Al-Khazraji\n\nApps site:\nhttps://ibraprogram.netlify.app/\n\nTelegram:\nhttps://t.me/ibraprogram\n\nTikTok: ibraprogram\n\nVersion %1$s</string>
+    <string name="open_site">Apps site</string>
+    <string name="open_telegram">Telegram</string>
+    <string name="open_tiktok">TikTok</string>
+    <string name="close">Close</string>
+    <string name="iphone_title">Connecting an iPhone</string>
+    <string name="iphone_body">iPhones connect using the built-in Screen Mirroring (AirPlay) feature.\n\nReceiving an iPhone on the car screen is coming in the next IBRA CARLINK update.\n\nRight now: Android phones are fully supported, with touch control from the car screen.</string>
+    <string name="rx_waiting">Waiting for the phone…</string>
+    <string name="rx_address">Car screen address</string>
+    <string name="rx_no_network">The car screen is not connected to any Wi-Fi network</string>
+    <string name="rx_steps">1. Turn on the phone hotspot and connect the car screen to it, or put both on the same Wi-Fi.\n2. Open IBRA CARLINK on the phone and choose \"This is my phone\".\n3. Pick this screen from the list or type the address above.</string>
+    <string name="rx_connected">Connected to %1$s</string>
+    <string name="rx_disconnected">Disconnected</string>
+    <string name="rx_change_mode">Change mode</string>
+    <string name="tx_title">Cast phone screen</string>
+    <string name="tx_found">Nearby screens</string>
+    <string name="tx_searching">Looking for car screens…</string>
+    <string name="tx_manual">Or type the car screen address</string>
+    <string name="tx_connect">Connect</string>
+    <string name="tx_stop">Stop casting</string>
+    <string name="tx_casting">Casting to %1$s</string>
+    <string name="tx_idle">Not casting</string>
+    <string name="tx_control_on">Control from car screen: enabled ✓</string>
+    <string name="tx_control_off">Control from car screen: disabled — tap to enable</string>
+    <string name="tx_control_help">To control the phone from the car screen, enable IBRA CARLINK in the phone\'s Accessibility settings.</string>
+    <string name="tx_open_settings">Open settings</string>
+    <string name="tx_bad_address">Type a valid address like 192.168.43.12</string>
+    <string name="tx_failed">Could not connect to the car screen: %1$s</string>
+    <string name="tx_sound_hint">Sound: pair the phone with the car over Bluetooth to hear it through the car speakers.</string>
+    <string name="notif_channel">Screen casting</string>
+    <string name="notif_text">Your phone screen is showing on the car screen</string>
+    <string name="accessibility_desc">Lets IBRA CARLINK perform the touches and Back/Home buttons you press on the car screen. It does not read or store anything on your screen.</string>
+</resources>
