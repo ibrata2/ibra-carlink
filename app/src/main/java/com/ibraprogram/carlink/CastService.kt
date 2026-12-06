@@ -28,7 +28,7 @@ import java.net.Socket
 import java.nio.ByteBuffer
 
 /** Runs on the phone: captures the screen, encodes H.264 and streams it to the car screen. */
-class CastService : Service() {
+class CastService : BaseService() {
 
     private val main = Handler(Looper.getMainLooper())
     private var projection: MediaProjection? = null
@@ -38,7 +38,6 @@ class CastService : Service() {
     @Volatile private var wantKeyFrame = false
     @Volatile private var sessionId = 0
 
-    override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (intent?.action == ACTION_STOP) {

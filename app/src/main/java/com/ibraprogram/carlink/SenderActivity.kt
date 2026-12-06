@@ -23,7 +23,7 @@ import android.widget.Toast
 import java.util.ArrayDeque
 
 /** Runs on the Android phone: pick a car screen and start casting. */
-class SenderActivity : Activity() {
+class SenderActivity : BaseActivity() {
 
     private val prefs by lazy { getSharedPreferences("carlink", MODE_PRIVATE) }
     private val main = Handler(Looper.getMainLooper())
@@ -60,7 +60,8 @@ class SenderActivity : Activity() {
         val head = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
         head.addView(ImageView(this).apply { setImageResource(R.drawable.logo) }, LinearLayout.LayoutParams(Ui.dp(this, 64), Ui.dp(this, 64)))
         val ht = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(Ui.dp(context, 12), 0, Ui.dp(context, 12), 0) }
-        ht.addView(Ui.text(this, getString(R.string.app_name), 22f, Ui.RED, true))
+        ht.addView(Ui.text(this, getString(R.string.brand), 22f, Ui.RED, true))
+        ht.addView(Ui.badge(this, getString(R.string.edition_label)))
         ht.addView(Ui.text(this, getString(R.string.tx_title), 15f, Ui.MUTED))
         head.addView(ht)
         root.addView(head)
@@ -111,9 +112,7 @@ class SenderActivity : Activity() {
         root.addView(Ui.text(this, getString(R.string.tx_sound_hint), 14f, Ui.MUTED), Ui.lp(this, 18))
 
         val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER }
-        row.addView(Ui.button(this, getString(R.string.rx_change_mode), false) { MainActivity.chooseAgain(this) })
-        row.addView(Ui.button(this, getString(R.string.up_check), false) { Updater.checkNow(this) },
-            LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { marginStart = Ui.dp(this@SenderActivity, 10) })
+        row.addView(Ui.button(this, getString(R.string.up_check), false) { Updater.checkNow(this) })
         row.addView(Ui.button(this, getString(R.string.about), false) { Ui.showAbout(this) },
             LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { marginStart = Ui.dp(this@SenderActivity, 10) })
         root.addView(row, Ui.lp(this, 16))

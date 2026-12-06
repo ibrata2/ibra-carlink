@@ -3,7 +3,7 @@ name: Build IBRA CARLINK
 on:
   push:
     branches: [main]
-    tags: ['v*']
+    paths-ignore: ['screenshots/**', 'README.md']
   workflow_dispatch:
 
 permissions:
@@ -24,16 +24,19 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Build APK
-        run: gradle assembleRelease --no-daemon --stacktrace
+      - name: Build the 3 editions
+        run: gradle assembleCarRelease assembleTvRelease assemblePhoneRelease --no-daemon --stacktrace
 
-      - name: Rename APK
-        run: cp app/build/outputs/apk/release/app-release.apk IBRA-CARLINK.apk
+      - name: Rename APKs
+        run: |
+          cp app/build/outputs/apk/car/release/app-car-release.apk     IBRA-CARLINK-CAR.apk
+          cp app/build/outputs/apk/tv/release/app-tv-release.apk       IBRA-CARLINK-TV.apk
+          cp app/build/outputs/apk/phone/release/app-phone-release.apk IBRA-CARLINK-PHONE.apk
 
       - uses: actions/upload-artifact@v4
         with:
           name: IBRA-CARLINK
-          path: IBRA-CARLINK.apk
+          path: IBRA-CARLINK-*.apk
 
       - name: Read version
         id: ver
@@ -46,13 +49,45 @@ jobs:
           target_commitish: ${{ github.sha }}
           name: IBRA CARLINK ${{ steps.ver.outputs.v }}
           make_latest: true
-          files: IBRA-CARLINK.apk
+          files: |
+            IBRA-CARLINK-CAR.apk
+            IBRA-CARLINK-TV.apk
+            IBRA-CARLINK-PHONE.apk
           body: |
-            IBRA CARLINK — اعرض شاشة موبايلك على شاشة السيارة.
+            IBRA CARLINK — اعرض شاشة موبايلك على شاشة السيارة أو التلفزيون.
 
-            نفس الـAPK ينزّل على شاشة السيارة (أندرويد) وعلى التلفون (أندرويد):
-            - على شاشة السيارة اختار: هذي شاشة السيارة
-            - على التلفون اختار: هذا تلفوني
-            - تحكم باللمس وأزرار رجوع/رئيسية من شاشة السيارة
+            🚗 IBRA-CARLINK-CAR.apk — نسخة خاصة بشاشة السيارة (أندرويد)
+            📺 IBRA-CARLINK-TV.apk — نسخة خاصة بالتلفزيون أندرويد و TV Box
+            📱 IBRA-CARLINK-PHONE.apk — نسخة خاصة بالموبايل (أندرويد)
+
+            نزّل نسخة الشاشة على السيارة أو التلفزيون، ونسخة الموبايل على تلفونك.
+            تحديث تلقائي داخل التطبيق.
 
             برمجة وتطوير ابراهيم الخزرجي — https://ibraprogram.netlify.app/
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Screenshots on emulator
+        continue-on-error: true
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash scripts/shots.sh
+
+      - name: Save screenshots to the repo
+        continue-on-error: true
+        run: |
+          ls screenshots/*.png || exit 0
+          git config user.name "ibrata2"
+          git config user.email "ibrata2@users.noreply.github.com"
+          git add screenshots
+          git commit -m "Screenshots ${{ steps.ver.outputs.v }}" || exit 0
+          git push

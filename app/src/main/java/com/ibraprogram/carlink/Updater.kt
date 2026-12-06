@@ -100,7 +100,8 @@ object Updater {
             val assets = j.optJSONArray("assets")
             if (assets != null) for (i in 0 until assets.length()) {
                 val o = assets.getJSONObject(i)
-                if (o.optString("name").endsWith(".apk", true)) { apk = o.optString("browser_download_url"); break }
+                // only the APK of this edition (car / tv / phone)
+                if (o.optString("name").equals(Edition.apkName, true)) { apk = o.optString("browser_download_url"); break }
             }
             return Release(tag, j.optString("body"), apk)
         } finally {

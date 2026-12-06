@@ -11,8 +11,28 @@ android {
         applicationId = "com.ibraprogram.carlink"
         minSdk = 24
         targetSdk = 34
-        versionCode = 2
-        versionName = "1.1.0"
+        versionCode = 3
+        versionName = "1.2.0"
+    }
+
+    buildFeatures { buildConfig = true }
+
+    flavorDimensions += "device"
+    productFlavors {
+        create("car") {
+            dimension = "device"
+            buildConfigField("String", "EDITION", "\"car\"")
+        }
+        create("tv") {
+            dimension = "device"
+            applicationIdSuffix = ".tv"
+            buildConfigField("String", "EDITION", "\"tv\"")
+        }
+        create("phone") {
+            dimension = "device"
+            applicationIdSuffix = ".phone"
+            buildConfigField("String", "EDITION", "\"phone\"")
+        }
     }
 
     signingConfigs {

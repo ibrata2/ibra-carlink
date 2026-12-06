@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="lang_switch">عربي 🌐</string>
+    <string name="rx_iphone_note">iPhone: Screen Mirroring support is coming in the next update.</string>
     <string name="tagline">Show your phone screen on your car screen</string>
     <string name="mode_car">This is the car screen</string>
     <string name="mode_car_desc">Choose this on the car head unit to receive the phone screen</string>
@@ -20,7 +22,7 @@
     <string name="rx_waiting">Waiting for the phone…</string>
     <string name="rx_address">Car screen address</string>
     <string name="rx_no_network">The car screen is not connected to any Wi-Fi network</string>
-    <string name="rx_steps">1. Turn on the phone hotspot and connect the car screen to it, or put both on the same Wi-Fi.\n2. Open IBRA CARLINK on the phone and choose \"This is my phone\".\n3. Pick this screen from the list or type the address above.</string>
+    <string name="rx_steps">1. Turn on the phone hotspot and connect the car screen to it, or put both on the same Wi-Fi.\n2. Install the Phone edition of IBRA CARLINK on the phone and open it.\n3. Pick this screen from the list or type the address above.</string>
     <string name="rx_connected">Connected to %1$s</string>
     <string name="rx_disconnected">Disconnected</string>
     <string name="rx_change_mode">Change mode</string>

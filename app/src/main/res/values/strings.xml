@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">IBRA CARLINK</string>
+    <string name="brand" translatable="false">IBRA CARLINK</string>
+    <string name="lang_switch">English 🌐</string>
+    <string name="rx_iphone_note">الآيفون: دعم الربط عن طريق Screen Mirroring يجي بالتحديث الجاي.</string>
     <string name="tagline">اعرض شاشة موبايلك على شاشة السيارة</string>
     <string name="mode_car">هذي شاشة السيارة</string>
     <string name="mode_car_desc">اختار هذا على شاشة السيارة حتى تستقبل شاشة الموبايل</string>
@@ -22,7 +24,7 @@
     <string name="rx_waiting">بانتظار التلفون…</string>
     <string name="rx_address">عنوان شاشة السيارة</string>
     <string name="rx_no_network">شاشة السيارة مو مربوطة بأي شبكة واي فاي</string>
-    <string name="rx_steps">١. شغّل نقطة الاتصال (هوتسبوت) بالتلفون واربط شاشة السيارة عليها، أو اربط الاثنين على نفس الواي فاي.\n٢. افتح IBRA CARLINK بالتلفون واختار \"هذا تلفوني\".\n٣. اختار هذي الشاشة من القائمة أو اكتب العنوان اللي فوق.</string>
+    <string name="rx_steps">١. شغّل نقطة الاتصال (هوتسبوت) بالتلفون واربط شاشة السيارة عليها، أو اربط الاثنين على نفس الواي فاي.\n٢. نزّل نسخة الموبايل من IBRA CARLINK على التلفون وافتحها.\n٣. اختار هذي الشاشة من القائمة أو اكتب العنوان اللي فوق.</string>
     <string name="rx_connected">تم الاتصال بـ %1$s</string>
     <string name="rx_disconnected">انقطع الاتصال</string>
     <string name="rx_change_mode">تغيير الوضع</string>

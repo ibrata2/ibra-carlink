@@ -41,13 +41,29 @@ object Ui {
             textAlignment = View.TEXT_ALIGNMENT_VIEW_START
         }
 
+    /** Background that shows a white frame when focused with a TV remote. */
+    fun focusBg(c: Context, color: Int, strokeColor: Int = 0, radius: Int = 14): android.graphics.drawable.StateListDrawable =
+        android.graphics.drawable.StateListDrawable().apply {
+            addState(intArrayOf(android.R.attr.state_focused), bg(c, if (color == Color.TRANSPARENT) Color.argb(90, 255, 255, 255) else color, radius, 3, Color.WHITE))
+            addState(intArrayOf(android.R.attr.state_pressed), bg(c, RED_DARK, radius))
+            addState(intArrayOf(), if (strokeColor != 0) bg(c, color, radius, 1, strokeColor) else bg(c, color, radius))
+        }
+
+    fun badge(c: Context, s: CharSequence): TextView =
+        text(c, s, 13f, Color.WHITE, true).apply {
+            background = bg(c, RED_DARK, 10)
+            setPadding(dp(c, 10), dp(c, 3), dp(c, 10), dp(c, 3))
+            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(c, 4) }
+        }
+
     fun button(c: Context, s: CharSequence, primary: Boolean = true, onClick: () -> Unit): Button =
         Button(c).apply {
             text = s
             isAllCaps = false
             textSize = 16f
             setTextColor(Color.WHITE)
-            background = if (primary) bg(c, RED, 14) else bg(c, CARD, 14, 1, RED_DARK)
+            isFocusable = true
+            background = if (primary) focusBg(c, RED) else focusBg(c, CARD, RED_DARK)
             setPadding(dp(c, 18), dp(c, 12), dp(c, 18), dp(c, 12))
             setOnClickListener { onClick() }
         }
@@ -55,7 +71,7 @@ object Ui {
     fun card(c: Context, title: String, desc: String, onClick: () -> Unit): LinearLayout =
         LinearLayout(c).apply {
             orientation = LinearLayout.VERTICAL
-            background = bg(c, CARD, 18, 1, RED_DARK)
+            background = focusBg(c, CARD, RED_DARK, 18)
             setPadding(dp(c, 18), dp(c, 16), dp(c, 18), dp(c, 16))
             isClickable = true
             isFocusable = true
@@ -77,7 +93,8 @@ object Ui {
         val box = LinearLayout(a).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(a, 22), dp(a, 18), dp(a, 22), dp(a, 8))
-            addView(text(a, a.getString(R.string.about_body, ver), 15f, Color.WHITE))
+            addView(badge(a, a.getString(R.string.edition_label)))
+            addView(text(a, a.getString(R.string.about_body, ver), 15f, Color.WHITE), lp(a, 10))
             addView(button(a, a.getString(R.string.open_site)) { open(a, "https://ibraprogram.netlify.app/") }, lp(a, 16))
             addView(button(a, a.getString(R.string.open_telegram), false) { open(a, "https://t.me/ibraprogram") }, lp(a, 8))
             addView(button(a, a.getString(R.string.open_tiktok), false) { open(a, "https://www.tiktok.com/@ibraprogram") }, lp(a, 8))
@@ -89,6 +106,9 @@ object Ui {
                 isChecked = Updater.autoEnabled(a)
                 setOnCheckedChangeListener { _, on -> Updater.setAuto(a, on) }
             }, lp(a, 6))
+            addView(button(a, a.getString(R.string.lang_switch), false) {
+                Lang.set(a, if (Lang.code(a) == "ar") "en" else "ar")
+            }, lp(a, 8))
         }
         AlertDialog.Builder(a, android.R.style.Theme_Material_Dialog_Alert)
             .setTitle(R.string.about_title)

@@ -31,7 +31,7 @@ import java.nio.ByteBuffer
 import java.util.concurrent.Executors
 
 /** Runs on the car head unit: listens for a phone and shows its screen. */
-class ReceiverActivity : Activity(), SurfaceHolder.Callback {
+class ReceiverActivity : BaseActivity(), SurfaceHolder.Callback {
 
     private lateinit var root: FrameLayout
     private lateinit var surfaceView: SurfaceView
@@ -95,7 +95,8 @@ class ReceiverActivity : Activity(), SurfaceHolder.Callback {
         top.addView(ImageView(this).apply { setImageResource(R.drawable.logo) },
             LinearLayout.LayoutParams(Ui.dp(this, 84), Ui.dp(this, 84)))
         val titles = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(Ui.dp(context, 14), 0, Ui.dp(context, 14), 0) }
-        titles.addView(Ui.text(this, getString(R.string.app_name), 26f, Ui.RED, true))
+        titles.addView(Ui.text(this, getString(R.string.brand), 26f, Ui.RED, true))
+        titles.addView(Ui.badge(this, getString(R.string.edition_label)))
         statusText = Ui.text(this, getString(R.string.rx_waiting), 17f, Color.WHITE)
         titles.addView(statusText)
         top.addView(titles)
@@ -109,12 +110,11 @@ class ReceiverActivity : Activity(), SurfaceHolder.Callback {
         panel.addView(Ui.text(this, getString(R.string.rx_steps), 15f, Color.WHITE), Ui.lp(this, 14))
 
         val btns = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER }
-        btns.addView(Ui.button(this, getString(R.string.rx_change_mode), false) { MainActivity.chooseAgain(this) })
-        btns.addView(Ui.button(this, getString(R.string.up_check), false) { Updater.checkNow(this) },
-            LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { marginStart = Ui.dp(this@ReceiverActivity, 10) })
+        btns.addView(Ui.button(this, getString(R.string.up_check), false) { Updater.checkNow(this) })
         btns.addView(Ui.button(this, getString(R.string.about), false) { Ui.showAbout(this) },
             LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { marginStart = Ui.dp(this@ReceiverActivity, 10) })
         panel.addView(btns, Ui.lp(this, 16))
+        panel.addView(Ui.text(this, getString(R.string.rx_iphone_note), 13f, Ui.MUTED).also { Ui.centered(it) }, Ui.lp(this, 12))
 
         infoPanel = ScrollView(this).apply { addView(panel); isFillViewport = true; setBackgroundColor(Ui.BG) }
         root.addView(infoPanel, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
@@ -133,6 +133,8 @@ class ReceiverActivity : Activity(), SurfaceHolder.Callback {
                 textSize = 22f
                 setTextColor(Color.WHITE)
                 gravity = Gravity.CENTER
+                isFocusable = true
+                background = Ui.focusBg(context, android.graphics.Color.TRANSPARENT)
                 setOnClickListener { action() }
             }, LinearLayout.LayoutParams(Ui.dp(this, 52), Ui.dp(this, 52)))
         }
