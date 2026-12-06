@@ -1,0 +1,30 @@
+12-06 13:15:35.020   493   645 D NsdService: mdnssd [register, 3, AAB9EB43BEF6@IBRA CARLINK, _raop._tcp, 7000, CXR4dHZlcnM9MQ1hbT1BcHBsZVRWMywyBGNoPTIIY249MCwyLDMHZGE9dHJ1ZQhldD0wLDMsNRFmdD0weDVBN0ZGRUY3LDB4MAhtZD0wLDEsMkNwaz0xZTJhZWY0ODNkN2Y1Y2JmZDU0YmJmM2Y1ODQwNTBkN2I4Mzg0MDgyYTU5MzdjNTI1NTQ4MGFiYmI0NjFiZjE5CHB3PWZhbHNlBnNmPTB4NAhzcj00NDEwMAVzcz0xNghzdj1mYWxzZQZ0cD1VRFAIdm49NjU1MzcJdnM9MjIwLjY4BHZ2PTILcmhkPTUuNi4wLjA=]
+12-06 13:15:35.020   493   645 D NsdService: registerService: 4 name: IBRA CARLINK, type: _airplay._tcp, host: null, port: 7000, txtRecord: srcvers=220.68features=0x5A7FFEF7,0x0'pi=2e388006-13ba-4041-9a67-25dd4a43d536Cpk=1e2aef483d7f5cbfd54bbf3f584050d7b8384082a5937c5255480abbb461bf19pw=falsevv=2	flags=0x4model=AppleTV3,2deviceid=aa:b9:eb:43:be:f6
+12-06 13:15:35.020   493   645 D NsdService: mdnssd [register, 4, IBRA CARLINK, _airplay._tcp, 7000, DnNyY3ZlcnM9MjIwLjY4F2ZlYXR1cmVzPTB4NUE3RkZFRjcsMHgwJ3BpPTJlMzg4MDA2LTEzYmEtNDA0MS05YTY3LTI1ZGQ0YTQzZDUzNkNwaz0xZTJhZWY0ODNkN2Y1Y2JmZDU0YmJmM2Y1ODQwNTBkN2I4Mzg0MDgyYTU5MzdjNTI1NTQ4MGFiYmI0NjFiZjE5CHB3PWZhbHNlBHZ2PTIJZmxhZ3M9MHg0EG1vZGVsPUFwcGxlVFYzLDIaZGV2aWNlaWQ9YWE6Yjk6ZWI6NDM6YmU6ZjY=]
+12-06 13:15:35.021  5522  5522 I AirPlayService: Server started on port 7000
+12-06 13:15:35.576  5522  5553 I NsdServiceManager: _airplay._tcp registered: IBRA CARLINK
+12-06 13:15:35.576  5522  5553 I NsdServiceManager: _raop._tcp registered: AAB9EB43BEF6@IBRA CARLINK
+12-06 13:18:02.825  6290  6290 I AirPlayNative: AirPlay server started on port 7000
+12-06 13:18:02.826   493   645 D NsdService: registerService: 6 name: 4A1A7BD36557@IBRA CARLINK, type: _raop._tcp, host: null, port: 7000, txtRecord: 	txtvers=1am=AppleTV3,2ch=2cn=0,2,3da=trueet=0,3,5ft=0x5A7FFEF7,0x0md=0,1,2Cpk=cfe3d47a9b418b485699339e8fe5fef20572350be0283e7e7d1e44eac564885fpw=falsesf=0x4sr=44100ss=16sv=falsetp=UDPvn=65537	vs=220.68vv=2rhd=5.6.0.0
+12-06 13:18:02.826   493   645 D NsdService: mdnssd [register, 6, 4A1A7BD36557@IBRA CARLINK, _raop._tcp, 7000, CXR4dHZlcnM9MQ1hbT1BcHBsZVRWMywyBGNoPTIIY249MCwyLDMHZGE9dHJ1ZQhldD0wLDMsNRFmdD0weDVBN0ZGRUY3LDB4MAhtZD0wLDEsMkNwaz1jZmUzZDQ3YTliNDE4YjQ4NTY5OTMzOWU4ZmU1ZmVmMjA1NzIzNTBiZTAyODNlN2U3ZDFlNDRlYWM1NjQ4ODVmCHB3PWZhbHNlBnNmPTB4NAhzcj00NDEwMAVzcz0xNghzdj1mYWxzZQZ0cD1VRFAIdm49NjU1MzcJdnM9MjIwLjY4BHZ2PTILcmhkPTUuNi4wLjA=]
+12-06 13:18:02.827   493   645 D NsdService: registerService: 7 name: IBRA CARLINK, type: _airplay._tcp, host: null, port: 7000, txtRecord: srcvers=220.68features=0x5A7FFEF7,0x0'pi=2e388006-13ba-4041-9a67-25dd4a43d536Cpk=cfe3d47a9b418b485699339e8fe5fef20572350be0283e7e7d1e44eac564885fpw=falsevv=2	flags=0x4model=AppleTV3,2deviceid=4a:1a:7b:d3:65:57
+12-06 13:18:02.827   493   645 D NsdService: mdnssd [register, 7, IBRA CARLINK, _airplay._tcp, 7000, DnNyY3ZlcnM9MjIwLjY4F2ZlYXR1cmVzPTB4NUE3RkZFRjcsMHgwJ3BpPTJlMzg4MDA2LTEzYmEtNDA0MS05YTY3LTI1ZGQ0YTQzZDUzNkNwaz1jZmUzZDQ3YTliNDE4YjQ4NTY5OTMzOWU4ZmU1ZmVmMjA1NzIzNTBiZTAyODNlN2U3ZDFlNDRlYWM1NjQ4ODVmCHB3PWZhbHNlBHZ2PTIJZmxhZ3M9MHg0EG1vZGVsPUFwcGxlVFYzLDIaZGV2aWNlaWQ9NGE6MWE6N2I6ZDM6NjU6NTc=]
+12-06 13:18:02.827  6290  6290 I AirPlayService: Server started on port 7000
+12-06 13:18:03.314  6290  6290 I AirPlayService: Advertising 320x640 from next session
+12-06 13:18:03.470  6290  6290 I AirPlayService: Advertising 640x320 from next session
+12-06 13:18:03.544  6290  6326 I NsdServiceManager: _airplay._tcp registered: IBRA CARLINK
+12-06 13:18:03.544  6290  6326 I NsdServiceManager: _raop._tcp registered: 4A1A7BD36557@IBRA CARLINK
+12-06 13:19:15.132  6613  6613 I AirPlayNative: AirPlay server started on port 7000
+12-06 13:19:15.133   493   645 D NsdService: registerService: 9 name: AAB9EB43BEF6@IBRA CARLINK, type: _raop._tcp, host: null, port: 7000, txtRecord: 	txtvers=1am=AppleTV3,2ch=2cn=0,2,3da=trueet=0,3,5ft=0x5A7FFEF7,0x0md=0,1,2Cpk=1e2aef483d7f5cbfd54bbf3f584050d7b8384082a5937c5255480abbb461bf19pw=falsesf=0x4sr=44100ss=16sv=falsetp=UDPvn=65537	vs=220.68vv=2rhd=5.6.0.0
+12-06 13:19:15.133   493   645 D NsdService: mdnssd [register, 9, AAB9EB43BEF6@IBRA CARLINK, _raop._tcp, 7000, CXR4dHZlcnM9MQ1hbT1BcHBsZVRWMywyBGNoPTIIY249MCwyLDMHZGE9dHJ1ZQhldD0wLDMsNRFmdD0weDVBN0ZGRUY3LDB4MAhtZD0wLDEsMkNwaz0xZTJhZWY0ODNkN2Y1Y2JmZDU0YmJmM2Y1ODQwNTBkN2I4Mzg0MDgyYTU5MzdjNTI1NTQ4MGFiYmI0NjFiZjE5CHB3PWZhbHNlBnNmPTB4NAhzcj00NDEwMAVzcz0xNghzdj1mYWxzZQZ0cD1VRFAIdm49NjU1MzcJdnM9MjIwLjY4BHZ2PTILcmhkPTUuNi4wLjA=]
+12-06 13:19:15.134   493   645 D NsdService: registerService: 10 name: IBRA CARLINK, type: _airplay._tcp, host: null, port: 7000, txtRecord: srcvers=220.68features=0x5A7FFEF7,0x0'pi=2e388006-13ba-4041-9a67-25dd4a43d536Cpk=1e2aef483d7f5cbfd54bbf3f584050d7b8384082a5937c5255480abbb461bf19pw=falsevv=2	flags=0x4model=AppleTV3,2deviceid=aa:b9:eb:43:be:f6
+12-06 13:19:15.134   493   645 D NsdService: mdnssd [register, 10, IBRA CARLINK, _airplay._tcp, 7000, DnNyY3ZlcnM9MjIwLjY4F2ZlYXR1cmVzPTB4NUE3RkZFRjcsMHgwJ3BpPTJlMzg4MDA2LTEzYmEtNDA0MS05YTY3LTI1ZGQ0YTQzZDUzNkNwaz0xZTJhZWY0ODNkN2Y1Y2JmZDU0YmJmM2Y1ODQwNTBkN2I4Mzg0MDgyYTU5MzdjNTI1NTQ4MGFiYmI0NjFiZjE5CHB3PWZhbHNlBHZ2PTIJZmxhZ3M9MHg0EG1vZGVsPUFwcGxlVFYzLDIaZGV2aWNlaWQ9YWE6Yjk6ZWI6NDM6YmU6ZjY=]
+12-06 13:19:15.134  6613  6613 I AirPlayService: Server started on port 7000
+12-06 13:19:15.843  6613  6645 I NsdServiceManager: _airplay._tcp registered: IBRA CARLINK
+12-06 13:19:15.843  6613  6645 I NsdServiceManager: _raop._tcp registered: AAB9EB43BEF6@IBRA CARLINK
+12-06 13:19:27.282  6613  6648 I AirPlayService: Sender connected (1)
+12-06 13:19:27.282   493  1784 I ActivityTaskManager: START u0 {flg=0x10020000 cmp=com.ibraprogram.carlink/io.github.jqssun.airplay.MainActivity} from uid 10167
+12-06 13:19:27.283  6613  6648 E AirPlayNative: airplay_video playlist  not found
+12-06 13:19:27.446   493   533 I ActivityTaskManager: Displayed com.ibraprogram.carlink/io.github.jqssun.airplay.MainActivity: +163ms
+12-06 13:19:35.280  6613  6648 I AirPlayService: Sender disconnected (0)
+12-06 13:19:35.281  6613  6648 I AirPlayNative: video_flush
