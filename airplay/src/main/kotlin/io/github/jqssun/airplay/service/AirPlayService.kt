@@ -360,8 +360,15 @@ class AirPlayService : LifecycleService(), RaopCallbackHandler, LogListener {
         _startServer(ensureServiceStarted = true)
     }
 
+    @Volatile private var starting = false
+
     private fun _startServer(ensureServiceStarted: Boolean) {
-        if (_serverState.value == ServerState.RUNNING) return
+        if (_serverState.value == ServerState.RUNNING || starting) return
+        starting = true
+        try { _startServerInner(ensureServiceStarted) } finally { starting = false }
+    }
+
+    private fun _startServerInner(ensureServiceStarted: Boolean) {
         if (!hasLocalNetwork()) {
             log("Local network permission denied")
             _failStart()
@@ -433,10 +440,18 @@ class AirPlayService : LifecycleService(), RaopCallbackHandler, LogListener {
         _videoAspect.value = w.toFloat() / h
         NativeBridge.nativeSetDisplaySize(nativeHandle, w, h, maxFps)
 
+        // Car head units often ship their own CarPlay/AirPlay app (ZLink, TLink, EasyConnection…)
+        // that already holds port 7000. If the port is busy, use another one: the iPhone finds the
+        // real port through Bonjour, so any port works.
         val requestedPort = prefs[Prefs.SERVER_PORT]
-        val port = NativeBridge.nativeStart(nativeHandle, requestedPort)
+        var port = -1
+        for (p in listOf(requestedPort, 7000, 7001, 7002, 7005, 7010, 7050, 0).distinct()) {
+            port = NativeBridge.nativeStart(nativeHandle, p)
+            if (port > 0) break
+            log("Port ${if (p == 0) "auto" else p} is busy, trying another")
+        }
         if (port < 0) {
-            log("Failed to start on port $requestedPort")
+            log("Failed to start: no free port")
             _failStart()
             return
         }

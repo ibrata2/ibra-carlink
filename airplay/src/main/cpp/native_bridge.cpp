@@ -124,7 +124,8 @@ Java_io_github_jqssun_airplay_bridge_NativeBridge_nativeStart(
     server_ctx_t *ctx = (server_ctx_t *)(intptr_t)handle;
     if (!ctx || !ctx->raop) return -1;
 
-    unsigned short port = (unsigned short)(requestedPort > 0 ? requestedPort : 7000);
+    /* 0 = let the system pick a free port (used when 7000 is taken by another app) */
+    unsigned short port = (unsigned short)(requestedPort >= 0 ? requestedPort : 7000);
     int ret = raop_start_httpd(ctx->raop, &port);
     if (ret < 0) {
         LOGE("raop_start_httpd failed: %d", ret);

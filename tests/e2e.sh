@@ -35,6 +35,10 @@ $R install -r -g IBRA-CARLINK-TV.apk  >/dev/null && ok "تثبيت نسخة ال
 $T install -r -g IBRA-CARLINK-PHONE.apk >/dev/null && ok "تثبيت نسخة الموبايل" || bad "تثبيت نسخة الموبايل"
 $T shell appops set $PH PROJECT_MEDIA allow
 $R forward tcp:8787 tcp:8787
+# Simulate a car head unit whose built-in CarPlay/AirPlay app (ZLink etc.) already holds port 7000
+$R shell "setsid toybox nc -L -p 7000 cat </dev/null >/dev/null 2>&1 &"
+sleep 2
+$R shell cat /proc/net/tcp /proc/net/tcp6 | grep -qi ":1B58 0000" && echo "port 7000 is now taken by another program (like the car's built-in app)"
 $T shell am start -W -n $PH/$MAIN >/dev/null; sleep 3
 $T shell settings put secure enabled_accessibility_services $PH/com.ibraprogram.carlink.ControlService
 $T shell settings put secure accessibility_enabled 1
@@ -178,7 +182,13 @@ $R shell am start -W -n $CAR/$MAIN >/dev/null; sleep 10
 shot "$R" "40-car-iphone-instructions"
 has "$R" "Screen Mirroring" && ok "شاشة السيارة تعرض طريقة ربط الآيفون" || bad "تعليمات الآيفون مو ظاهرة"
 $R shell dumpsys activity services $CAR | grep -q "AirPlayService" && ok "خدمة استقبال الآيفون (AirPlay) شغالة بالخلفية" || bad "خدمة AirPlay ما اشتغلت"
-$R forward tcp:7000 tcp:7000
+$R shell cat /proc/net/tcp /proc/net/tcp6 | grep -qi ":1B58 0000" && note "المنفذ 7000 محجوز من برنامج ثاني (مثل تطبيق السيارة الأصلي) — هذي نفس حالة شاشة Pioneer"
+APORT=$($R logcat -d -s AirPlayService:I | grep -oE "Server started on port [0-9]+" | tail -1 | grep -oE "[0-9]+$")
+echo "airplay port: $APORT"
+$R logcat -d -s AirPlayService:I | grep -E "busy|Failed|started on port" | tail -5
+if [ -n "$APORT" ] && [ "$APORT" != "7000" ]; then ok "رغم إن المنفذ 7000 محجوز، خادم الآيفون اشتغل على منفذ ثاني ($APORT) بدل ما يطلع Error starting server"; fi
+[ -n "$APORT" ] || { bad "خادم الآيفون ما اشتغل (Error starting server)"; APORT=7000; }
+$R forward tcp:7000 tcp:$APORT
 python3 tests/airplay_info.py $OUT/airplay-info.bin || true
 sz=$(stat -c %s $OUT/airplay-info.bin 2>/dev/null || echo 0)
 echo "airplay /info bytes: $sz"
