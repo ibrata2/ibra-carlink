@@ -2,6 +2,7 @@ PASS: تثبيت نسخة السيارة
 PASS: تثبيت نسخة التلفزيون
 PASS: تثبيت نسخة الموبايل
 8787
+port 7000 is now taken by another program (like the car's built-in app)
 PASS: شاشة السيارة تفتح وتنتظر التلفون وتعرض عنوانها
 PASS: مكتوب عليها: نسخة خاصة بشاشة السيارة
 PASS: التحكم باللمس مفعّل بالتلفون
@@ -32,6 +33,14 @@ Warning: Activity not started, intent has been delivered to currently running to
 PASS: تلفون بالعرض يملأ شاشة التلفزيون
 PASS: شاشة السيارة تعرض طريقة ربط الآيفون
 PASS: خدمة استقبال الآيفون (AirPlay) شغالة بالخلفية
+NOTE: المنفذ 7000 محجوز من برنامج ثاني (مثل تطبيق السيارة الأصلي) — هذي نفس حالة شاشة Pioneer
+airplay port: 7001
+12-07 19:05:49.894  6051  6051 I AirPlayService: Server started on port 7001
+12-07 19:08:21.371  6681  6681 I AirPlayService: Port 7000 is busy, trying another
+12-07 19:08:21.374  6681  6681 I AirPlayService: Server started on port 7001
+12-07 19:09:35.133  7181  7181 I AirPlayService: Port 7000 is busy, trying another
+12-07 19:09:35.134  7181  7181 I AirPlayService: Server started on port 7001
+PASS: رغم إن المنفذ 7000 محجوز، خادم الآيفون اشتغل على منفذ ثاني (7001) بدل ما يطلع Error starting server
 7000
 RTSP/1.0 200 OK 1042
 airplay /info bytes: 1042
@@ -39,50 +48,48 @@ PASS: خادم AirPlay يجاوب على طلب الآيفون الأول (RTSP 
 PASS: اسم الشاشة اللي يطلع بالآيفون: IBRA CARLINK
 PASS: الشاشة تعلن دعم النسخ المطابق للشاشة (Screen Mirroring)
 ---- listening sockets (7000 = 1B58, 7100 = 1BBC)
-   0: 00000000:1B58 00000000:0000 0A 00000000:00000000 00:00000000 00000000 10167        0 157411 1 0000000000000000 100 0 0 10 0                    
-   2: 0100007F:D219 0100007F:1B58 06 00000000:00000000 03:0000172A 00000000     0        0 0 3 0000000000000000                                      
-   0: 00000000000000000000000000000000:1B58 00000000000000000000000000000000:0000 0A 00000000:00000000 00:00000000 00000000 10167        0 157412 1 0000000000000000 100 0 0 10 0
+   0: 00000000000000000000000000000000:1B58 00000000000000000000000000000000:0000 0A 00000000:00000000 00:00000000 00000000  2000        0 138438 1 0000000000000000 100 0 0 10 0
 ---- airplay log
-12-06 14:05:59.107   503   546 I ActivityManager: Start proc 6934:com.ibraprogram.carlink/u0a167 for pre-top-activity {com.ibraprogram.carlink/com.ibraprogram.carlink.MainActivity}
-12-06 14:05:59.167   503   533 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{6ebce48 u0 Splash Screen com.ibraprogram.carlink}, surfaceController Surface(name=Splash Screen com.ibraprogram.carlink)/@0x211c263
-12-06 14:05:59.177  6934  6934 I program.carlin: The ClassLoaderContext is a special shared library.
-12-06 14:05:59.224   503  1160 I ActivityTaskManager: START u0 {flg=0x10000 cmp=com.ibraprogram.carlink/.ReceiverActivity} from uid 10167
-12-06 14:05:59.274   503   661 D NsdService: mdnssd [start-service]
-12-06 14:05:59.510   503   661 D NsdService: registerService: 8 name: IBRA CARLINK - sdk_gphone_x86_64, type: _ibracarlink._tcp., host: null, port: 8787, txtRecord: 
-12-06 14:05:59.510   503   661 D NsdService: mdnssd [register, 8, IBRA CARLINK - sdk_gphone_x86_64, _ibracarlink._tcp., 8787, ]
-12-06 14:05:59.642  6934  6934 I AirPlayNative: AirPlay server started on port 7000
-12-06 14:05:59.645  6934  6934 I AirPlayService: Server started on port 7000
-12-06 14:05:59.646   503   661 D NsdService: registerService: 9 name: 7A8D347751A6@IBRA CARLINK, type: _raop._tcp, host: null, port: 7000, txtRecord: 	txtvers=1am=AppleTV3,2ch=2cn=0,2,3da=trueet=0,3,5ft=0x5A7FFEF7,0x0md=0,1,2Cpk=184753b9071a6cb5e5b921ea8e48b645aa73c3aa207bea39e32ddabd135bcf82pw=falsesf=0x4sr=44100ss=16sv=falsetp=UDPvn=65537	vs=220.68vv=2rhd=5.6.0.0
-12-06 14:05:59.646   503   661 D NsdService: mdnssd [register, 9, 7A8D347751A6@IBRA CARLINK, _raop._tcp, 7000, CXR4dHZlcnM9MQ1hbT1BcHBsZVRWMywyBGNoPTIIY249MCwyLDMHZGE9dHJ1ZQhldD0wLDMsNRFmdD0weDVBN0ZGRUY3LDB4MAhtZD0wLDEsMkNwaz0xODQ3NTNiOTA3MWE2Y2I1ZTViOTIxZWE4ZTQ4YjY0NWFhNzNjM2FhMjA3YmVhMzllMzJkZGFiZDEzNWJjZjgyCHB3PWZhbHNlBnNmPTB4NAhzcj00NDEwMAVzcz0xNghzdj1mYWxzZQZ0cD1VRFAIdm49NjU1MzcJdnM9MjIwLjY4BHZ2PTILcmhkPTUuNi4wLjA=]
-12-06 14:05:59.647   503   661 D NsdService: registerService: 10 name: IBRA CARLINK, type: _airplay._tcp, host: null, port: 7000, txtRecord: srcvers=220.68features=0x5A7FFEF7,0x0'pi=2e388006-13ba-4041-9a67-25dd4a43d536Cpk=184753b9071a6cb5e5b921ea8e48b645aa73c3aa207bea39e32ddabd135bcf82pw=falsevv=2	flags=0x4model=AppleTV3,2deviceid=7a:8d:34:77:51:a6
-12-06 14:05:59.647   503   661 D NsdService: mdnssd [register, 10, IBRA CARLINK, _airplay._tcp, 7000, DnNyY3ZlcnM9MjIwLjY4F2ZlYXR1cmVzPTB4NUE3RkZFRjcsMHgwJ3BpPTJlMzg4MDA2LTEzYmEtNDA0MS05YTY3LTI1ZGQ0YTQzZDUzNkNwaz0xODQ3NTNiOTA3MWE2Y2I1ZTViOTIxZWE4ZTQ4YjY0NWFhNzNjM2FhMjA3YmVhMzllMzJkZGFiZDEzNWJjZjgyCHB3PWZhbHNlBHZ2PTIJZmxhZ3M9MHg0EG1vZGVsPUFwcGxlVFYzLDIaZGV2aWNlaWQ9N2E6OGQ6MzQ6Nzc6NTE6YTY=]
-12-06 14:05:59.661   503   539 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{c77af32 u0 com.ibraprogram.carlink/com.ibraprogram.carlink.ReceiverActivity}, surfaceController Surface(name=com.ibraprogram.carlink/com.ibraprogram.carlink.ReceiverActivity)/@0x71648e2
-12-06 14:05:59.784   503   503 D NotificationService: 0|com.ibraprogram.carlink|1|null|10167: granting content://settings/system/notification_sound
-12-06 14:05:59.784   503   503 D NotificationService: 0|com.ibraprogram.carlink|1|null|10167: granting content://settings/system/notification_sound
-12-06 14:05:59.790   714   714 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|com.ibraprogram.carlink|1|null|10167
-12-06 14:05:59.790   714   714 D InterruptionStateProvider: No heads up: unimportant notification: 0|com.ibraprogram.carlink|1|null|10167
-12-06 14:05:59.868   714   714 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|com.ibraprogram.carlink|1|null|10167
-12-06 14:05:59.868   714   714 D InterruptionStateProvider: No heads up: unimportant notification: 0|com.ibraprogram.carlink|1|null|10167
-12-06 14:06:00.308   503   661 D NsdService: Native daemon message SERVICE_REGISTERED: 606 10 "IBRA CARLINK"
-12-06 14:06:00.308   503   661 D NsdService: Native daemon message SERVICE_REGISTERED: 606 9 "7A8D347751A6@IBRA CARLINK"
-12-06 14:06:00.308   503   661 D NsdService: Native daemon message SERVICE_REGISTERED: 606 8 "IBRA CARLINK - sdk_gphone_x86_64"
-12-06 14:06:00.309  6934  6965 I NsdServiceManager: _airplay._tcp registered: IBRA CARLINK
-12-06 14:06:00.309  6934  6965 I NsdServiceManager: _raop._tcp registered: 7A8D347751A6@IBRA CARLINK
-12-06 14:06:00.346   503   544 D ArtManagerInternalImpl: /data/misc/iorapd/com.ibraprogram.carlink/8/com.ibraprogram.carlink.ReceiverActivity/compiled_traces/compiled_trace.pb doesn't exist
-12-06 14:06:00.347   503   544 I ActivityTaskManager: Displayed com.ibraprogram.carlink/.ReceiverActivity: +1s269ms
-12-06 14:06:00.355   503   540 I WindowManager: Screen frozen for +1s240ms due to Window{c77af32 u0 com.ibraprogram.carlink/com.ibraprogram.carlink.ReceiverActivity}
-12-06 14:06:04.076   433  6930 I iorapd  : Perfetto TraceBuffer saved to file: /data/misc/iorapd/com.ibraprogram.carlink/8/com.ibraprogram.carlink.MainActivity/raw_traces/1796565964075801245.perfetto_trace.pb
-12-06 14:06:04.756  6934  6976 D ProfileInstaller: Skipping profile installation for com.ibraprogram.carlink
-12-06 14:06:10.524  6987  6987 I app_process: The ClassLoaderContext is a special shared library.
-12-06 14:06:10.525  6987  6987 I app_process: The ClassLoaderContext is a special shared library.
-12-06 14:06:13.047  6934  6968 I AirPlayService: Sender connected (1)
-12-06 14:06:13.048   503  1156 I ActivityTaskManager: START u0 {flg=0x10020000 cmp=com.ibraprogram.carlink/io.github.jqssun.airplay.MainActivity} from uid 10167
-12-06 14:06:13.049  6934  6968 D AirPlayService: sender volume query -> -20.0dB
-12-06 14:06:13.055  6934  6968 I AirPlayService: Sender disconnected (0)
-12-06 14:06:13.055  6934  6968 I AirPlayNative: video_flush
-12-06 14:06:13.258   714   714 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|com.ibraprogram.carlink|1|null|10167
-12-06 14:06:13.259   714   714 D InterruptionStateProvider: No heads up: unimportant notification: 0|com.ibraprogram.carlink|1|null|10167
-12-06 14:06:13.436   503   544 I ActivityTaskManager: Displayed com.ibraprogram.carlink/io.github.jqssun.airplay.MainActivity: +387ms
+12-07 19:09:34.712   496   649 D NsdService: mdnssd [start-service]
+12-07 19:09:35.031   496   649 D NsdService: registerService: 8 name: IBRA CARLINK - sdk_gphone_x86_64, type: _ibracarlink._tcp., host: null, port: 8787, txtRecord: 
+12-07 19:09:35.031   496   649 D NsdService: mdnssd [register, 8, IBRA CARLINK - sdk_gphone_x86_64, _ibracarlink._tcp., 8787, ]
+12-07 19:09:35.133  7181  7181 E AirPlayNative: Error initialising socket 98
+12-07 19:09:35.133  7181  7181 E AirPlayNative: raop_start_httpd failed: -1
+12-07 19:09:35.133  7181  7181 I AirPlayService: Port 7000 is busy, trying another
+12-07 19:09:35.133  7181  7181 I AirPlayNative: AirPlay server started on port 7001
+12-07 19:09:35.134  7181  7181 I AirPlayService: Server started on port 7001
+12-07 19:09:35.135   496   649 D NsdService: registerService: 9 name: 6A9BBE3E6BA5@IBRA CARLINK, type: _raop._tcp, host: null, port: 7001, txtRecord: 	txtvers=1am=AppleTV3,2ch=2cn=0,2,3da=trueet=0,3,5ft=0x5A7FFEF7,0x0md=0,1,2Cpk=dd4085f2bff29d5fb88decdd35f83334f0c91c4a36437777ceed5329093031f3pw=falsesf=0x4sr=44100ss=16sv=falsetp=UDPvn=65537	vs=220.68vv=2rhd=5.6.0.0
+12-07 19:09:35.135   496   649 D NsdService: mdnssd [register, 9, 6A9BBE3E6BA5@IBRA CARLINK, _raop._tcp, 7001, CXR4dHZlcnM9MQ1hbT1BcHBsZVRWMywyBGNoPTIIY249MCwyLDMHZGE9dHJ1ZQhldD0wLDMsNRFmdD0weDVBN0ZGRUY3LDB4MAhtZD0wLDEsMkNwaz1kZDQwODVmMmJmZjI5ZDVmYjg4ZGVjZGQzNWY4MzMzNGYwYzkxYzRhMzY0Mzc3NzdjZWVkNTMyOTA5MzAzMWYzCHB3PWZhbHNlBnNmPTB4NAhzcj00NDEwMAVzcz0xNghzdj1mYWxzZQZ0cD1VRFAIdm49NjU1MzcJdnM9MjIwLjY4BHZ2PTILcmhkPTUuNi4wLjA=]
+12-07 19:09:35.135   496   649 D NsdService: registerService: 10 name: IBRA CARLINK, type: _airplay._tcp, host: null, port: 7001, txtRecord: srcvers=220.68features=0x5A7FFEF7,0x0'pi=2e388006-13ba-4041-9a67-25dd4a43d536Cpk=dd4085f2bff29d5fb88decdd35f83334f0c91c4a36437777ceed5329093031f3pw=falsevv=2	flags=0x4model=AppleTV3,2deviceid=6a:9b:be:3e:6b:a5
+12-07 19:09:35.135   496   649 D NsdService: mdnssd [register, 10, IBRA CARLINK, _airplay._tcp, 7001, DnNyY3ZlcnM9MjIwLjY4F2ZlYXR1cmVzPTB4NUE3RkZFRjcsMHgwJ3BpPTJlMzg4MDA2LTEzYmEtNDA0MS05YTY3LTI1ZGQ0YTQzZDUzNkNwaz1kZDQwODVmMmJmZjI5ZDVmYjg4ZGVjZGQzNWY4MzMzNGYwYzkxYzRhMzY0Mzc3NzdjZWVkNTMyOTA5MzAzMWYzCHB3PWZhbHNlBHZ2PTIJZmxhZ3M9MHg0EG1vZGVsPUFwcGxlVFYzLDIaZGV2aWNlaWQ9NmE6OWI6YmU6M2U6NmI6YTU=]
+12-07 19:09:35.160   496   529 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{4c844a6 u0 com.ibraprogram.carlink/com.ibraprogram.carlink.ReceiverActivity}, surfaceController Surface(name=com.ibraprogram.carlink/com.ibraprogram.carlink.ReceiverActivity)/@0xb137ceb
+12-07 19:09:35.295   496   496 D NotificationService: 0|com.ibraprogram.carlink|1|null|10167: granting content://settings/system/notification_sound
+12-07 19:09:35.295   496   496 D NotificationService: 0|com.ibraprogram.carlink|1|null|10167: granting content://settings/system/notification_sound
+12-07 19:09:35.304   713   713 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|com.ibraprogram.carlink|1|null|10167
+12-07 19:09:35.304   713   713 D InterruptionStateProvider: No heads up: unimportant notification: 0|com.ibraprogram.carlink|1|null|10167
+12-07 19:09:35.396   713   713 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|com.ibraprogram.carlink|1|null|10167
+12-07 19:09:35.396   713   713 D InterruptionStateProvider: No heads up: unimportant notification: 0|com.ibraprogram.carlink|1|null|10167
+12-07 19:09:35.827   496   530 I WindowManager: Screen frozen for +1s242ms due to Window{4c844a6 u0 com.ibraprogram.carlink/com.ibraprogram.carlink.ReceiverActivity}
+12-07 19:09:35.830   496   534 D ArtManagerInternalImpl: /data/misc/iorapd/com.ibraprogram.carlink/9/com.ibraprogram.carlink.ReceiverActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-07 19:09:35.831   496   534 I ActivityTaskManager: Displayed com.ibraprogram.carlink/.ReceiverActivity: +1s263ms
+12-07 19:09:35.836   496   649 D NsdService: Native daemon message SERVICE_REGISTERED: 606 10 "IBRA CARLINK"
+12-07 19:09:35.836   496   649 D NsdService: Native daemon message SERVICE_REGISTERED: 606 9 "6A9BBE3E6BA5@IBRA CARLINK"
+12-07 19:09:35.837   496   649 D NsdService: Native daemon message SERVICE_REGISTERED: 606 8 "IBRA CARLINK - sdk_gphone_x86_64"
+12-07 19:09:35.841  7181  7212 I NsdServiceManager: _airplay._tcp registered: IBRA CARLINK
+12-07 19:09:35.841  7181  7212 I NsdServiceManager: _raop._tcp registered: 6A9BBE3E6BA5@IBRA CARLINK
+12-07 19:09:40.299  7181  7231 D ProfileInstaller: Skipping profile installation for com.ibraprogram.carlink
+12-07 19:09:46.033  7243  7243 I app_process: The ClassLoaderContext is a special shared library.
+12-07 19:09:46.034  7243  7243 I app_process: The ClassLoaderContext is a special shared library.
+12-07 19:09:48.160  6931  7008 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=b6ad0726-55b3-4e49-85df-70ffc2c7d733, tags={ MDD.CELLULAR.CHARGING.PERIODIC.TASK, com.google.android.libraries.mdi.download.workmanager.workers.PeriodicWorker } ]
+12-07 19:09:48.171  6931  7008 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=c5a5f609-eeaa-4cda-bd48-13890d3299ae, tags={ MDD.WIFI.CHARGING.PERIODIC.TASK, com.google.android.libraries.mdi.download.workmanager.workers.PeriodicWorker } ]
+12-07 19:09:48.697  7181  7215 I AirPlayService: Sender connected (1)
+12-07 19:09:48.697   496   680 I ActivityTaskManager: START u0 {flg=0x10020000 cmp=com.ibraprogram.carlink/io.github.jqssun.airplay.MainActivity} from uid 10167
+12-07 19:09:48.699  7181  7215 D AirPlayService: sender volume query -> -20.0dB
+12-07 19:09:48.703  7181  7215 I AirPlayService: Sender disconnected (0)
+12-07 19:09:48.703  7181  7215 I AirPlayNative: video_flush
+12-07 19:09:48.907   713   713 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|com.ibraprogram.carlink|1|null|10167
+12-07 19:09:48.907   713   713 D InterruptionStateProvider: No heads up: unimportant notification: 0|com.ibraprogram.carlink|1|null|10167
+12-07 19:09:49.081   496   534 I ActivityTaskManager: Displayed com.ibraprogram.carlink/io.github.jqssun.airplay.MainActivity: +382ms
 PASS: البحث عن تحديث يشتغل (عندك أحدث نسخة)
 PASS: قسم حول بيه اسمك والروابط
 PASS: التلفون يلگى الشاشات القريبة تلقائياً (بدون كتابة عنوان)
@@ -121,6 +128,8 @@ NOTE: الصوت: يطلع من بلوتوث السيارة العادي، ال�
 ## الآيفون 🍏 (استقبال AirPlay / Screen Mirroring)
 - ✅ شاشة السيارة تعرض طريقة ربط الآيفون
 - ✅ خدمة استقبال الآيفون (AirPlay) شغالة بالخلفية
+- ℹ️ المنفذ 7000 محجوز من برنامج ثاني (مثل تطبيق السيارة الأصلي) — هذي نفس حالة شاشة Pioneer
+- ✅ رغم إن المنفذ 7000 محجوز، خادم الآيفون اشتغل على منفذ ثاني (7001) بدل ما يطلع Error starting server
 - ✅ خادم AirPlay يجاوب على طلب الآيفون الأول (RTSP 200 OK) مثل Apple TV
 - ✅ اسم الشاشة اللي يطلع بالآيفون: IBRA CARLINK
 - ✅ الشاشة تعلن دعم النسخ المطابق للشاشة (Screen Mirroring)
@@ -136,4 +145,4 @@ NOTE: الصوت: يطلع من بلوتوث السيارة العادي، ال�
 - ℹ️ الآيفون: البث الحقيقي من آيفون ما ينفحص على المحاكي (ماكو آيفون وهمي يسوي Screen Mirroring) — ينفحص على جهاز حقيقي.
 - ℹ️ الصوت: يطلع من بلوتوث السيارة العادي، التطبيق ما ينقل الصوت.
 
-**النتيجة: 31 نجح — 0 فشل**
+**النتيجة: 32 نجح — 0 فشل**
